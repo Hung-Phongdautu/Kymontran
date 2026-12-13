@@ -108,7 +108,7 @@ function nhapThoiDiem(str,tc){ // "YYYY-MM-DDTHH:MM" là giờ đồng hồ tạ
 }
 function chuoiGioDongHo(ms,mui){var g=KyMon.gioDongHo(ms,mui);return g.y+'-'+pad2(g.m)+'-'+pad2(g.d)+'T'+pad2(g.h)+':'+pad2(g.mi);}
 document.getElementById('fTime').value=chuoiGioDongHo(Date.now(),tuyChon().muiGio);
-// ===== Lập bàn: bộ máy 12 bước nằm trong lib/ (KyMon điều phối, KM.B1 … KM.B12 từng bước) =====
+// ===== Lập bàn: bộ máy tính toán trong lib/ =====
 var CAN=KyMon.CAN, CHI=KyMon.CHI, CUNG=KyMon.CUNG, cc=KyMon.canChi;
 function tenCan(i){return CAN[i];}
 function huongCung(p){return CUNG[p].huong+' · '+CUNG[p].hanh;}
@@ -154,7 +154,7 @@ function pad2(n){return (n<10?'0':'')+n;}
 function toLocalInput(d){return chuoiGioDongHo(d.getTime(),tuyChon().muiGio);}
 var lastBoard=null;
 // "Chon ngay": xét 10 ngày tới cùng khung giờ, giữ ngày mà cung Dụng thần hội ít nhất hai dấu hiệu tốt
-// (Tam Kỳ, Thần cát, Tinh cát) và không rơi vào Không Vong (Bước 10: "Cát phùng Không tắc bất cát").
+// (Tam Kỳ, Thần cát, Tinh cát) và không rơi vào Không Vong.
 var GOOD_GODS=["Trực Phù","Thái Âm","Lục Hợp","Cửu Địa","Cửu Thiên"], GOOD_STARS=["Thiên Phụ","Thiên Tâm","Thiên Nhậm","Thiên Xung","Thiên Cầm"];
 function renderDays(date,field){
   var dung=FIELD_DUNG[field]||FIELD_DUNG["Kinh doanh"], wrap=document.getElementById('rDays'), found=0;
@@ -239,7 +239,6 @@ function renderBoard(board,field){
     });
     grid.appendChild(cell);
   });
-  document.getElementById('kmStepList').innerHTML=KyMon.trinhTu(board).map(function(s){return '<li><b>Bước '+s.buoc+' · '+s.ten+'</b><span>'+s.ketQua+'</span></li>';}).join('');
   // Dung / pattern analysis
   var od=oCung(board,dungPal), dungNature=DOOR_NATURE[od.mon];
   var ky=od.thienCanDs.filter(laTamKy);
@@ -263,7 +262,7 @@ function cast(scroll){
     'Hiện trạng hơi nghẽn: có dấu hiệu chờ đợi thông tin hoặc chờ một người chủ chốt lên tiếng trước khi việc tiến thêm được.'];
   var PRED=[
     'Dự đoán trong thời gian gần: xuất hiện một tín hiệu rõ ràng hơn (tin tức, phản hồi hoặc một cuộc hẹn) giúp việc định hình. Ai nôn nóng ép tiến độ lúc này dễ làm lệch cục.',
-    'Dự đoán: việc tiến theo chiều hướng thuận dần nếu giữ đúng trình tự — xử lý phần giấy tờ / cam kết trước, phần tiền bạc và con người theo sau.',
+    'Dự đoán: việc tiến theo chiều hướng thuận dần nếu xử lý phần giấy tờ / cam kết trước, phần tiền bạc và con người theo sau.',
     'Dự đoán: có một trở ngại nhỏ mang tính thủ tục hoặc thời gian; không phải bế tắc bản chất, nhưng cần thêm một vòng xác nhận mới thông.'];
   var PROS=[
     'Triển vọng trung hạn ở mức khả quan nếu chọn đúng thời điểm hành động sau khi định cục lại theo ngày thực tế dự định làm việc.',

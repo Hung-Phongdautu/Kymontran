@@ -10,7 +10,6 @@ Bố cục chia theo vai trò, giống các dự án lập bàn Kỳ Môn mã ng
 
 ```
 docs/                     Phương pháp
-  quy-trinh-lap-tran.md     tài liệu "Quy trình lập trận Kỳ Môn Độn Giáp" 12 bước (gốc của mọi tính toán)
   giay-phep-thanh-phan.md   giấy phép của từng thành phần và các kho đã tham khảo
 lib/                      Bộ máy lập trận — mỗi bước một mô-đun, dùng được riêng
   km.js                     không gian tên chung KM
@@ -31,7 +30,7 @@ lib/                      Bộ máy lập trận — mỗi bước một mô-đu
   b11-than-dia-ban.js       Bước 11 Bát Thần Địa bàn (Ám thần)
   b12-am-can.js             Bước 12 Ám Can
   trinh-tu.js               diễn giải kết quả từng bước bằng lời
-  kymon.js                  điều phối 12 bước (KyMon.lapTran, KyMon.anBan)
+  kymon.js                  điều phối lập bàn (KyMon.lapTran, KyMon.anBan)
 data/                     Bảng tra dạng CSV (mở bằng Excel), xuất từ lib/ bằng tools/xuat_bang_tra.mjs
 views/index.html          Khung trang và nội dung các trang con
 public/css/style.css      Giao diện
@@ -41,7 +40,7 @@ public/js/dang-ky.js      Phiếu đăng ký
 public/js/khoi-dong.js    Mở trang đầu tiên khi mọi tệp đã nạp
 public/img/               Logo ĐL và tranh sơn thủy (được nhúng thẳng vào trang)
 content/kien-thuc/*.md    Bài viết của trang Kiến Thức
-test/                     Kiểm thử: quy trình 12 bước, từng mô-đun, bảng tra, máy chủ trung gian, liên kết nội bộ
+test/                     Kiểm thử: từng mô-đun, bảng tra, máy chủ trung gian, liên kết nội bộ
 tools/                    Tạo bảng giờ giao tiết (sxtwl) và xuất bảng tra CSV
 worker/                   Máy chủ trung gian (Cloudflare Workers) giữ khóa OpenAI — tùy chọn
 build.py, server.py       Dựng index.html; chạy thử tại http://localhost:8000
@@ -52,7 +51,7 @@ index.html                Trang hoàn chỉnh — sản phẩm dựng ra, không
 
 - Mỗi tệp trong `lib/` gắn phần của mình vào không gian tên `KM` (ví dụ `KM.B6.tinh(...)`). Trong Node mỗi tệp tự `require` các tệp nó cần; trong trình duyệt `build.py` ghép các tệp theo thứ tự ở danh sách `LIB`.
 - `lib/kymon.js` gọi lần lượt `KM.B1` → `KM.B12` để lập một bàn trọn vẹn; trang dùng nó qua biến `KyMon`.
-- Mỗi thẻ ở mục **Mười hai mô-đun lập trận** (trang Tra Cứu) đọc ô nhập của chính nó rồi gọi đúng mô-đun của bước đó, nên dùng được độc lập.
+- Mỗi thẻ ở mục **Công cụ tra nhanh** (trang Tra Cứu) đọc ô nhập của chính nó rồi gọi đúng mô-đun của bước đó, nên dùng được độc lập.
 - Bảng tra trong `data/` được xuất từ `lib/bang-tra.js`; kiểm thử báo lỗi nếu hai nơi không khớp.
 
 ## Cách làm việc
@@ -101,7 +100,7 @@ Mọi nút và liên kết dùng dạng `#/<trang>/<mục>?<tham số>`:
 ## Tài liệu khác
 
 - [MO-TA-NOI-DUNG.md](MO-TA-NOI-DUNG.md) — mô tả toàn bộ nội dung trang: các trang, mục, nút bấm, công cụ và dữ liệu
-- [docs/quy-trinh-lap-tran.md](docs/quy-trinh-lap-tran.md) — quy trình 12 bước lập trận (phương pháp gốc)
+- [docs/quy-trinh-lap-tran.md](docs/quy-trinh-lap-tran.md) — tài liệu phương pháp gốc
 - [docs/giay-phep-thanh-phan.md](docs/giay-phep-thanh-phan.md) — giấy phép từng thành phần
 - [KHOI-CHAY.md](KHOI-CHAY.md) — chạy trên máy, để kho riêng tư, đưa lên mạng khi cần
 - [worker/README.md](worker/README.md) — bật "Luận giải bằng AI" bằng khóa OpenAI của bạn

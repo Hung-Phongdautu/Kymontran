@@ -2,7 +2,6 @@
 id: cau-truc-ban
 title: Một bàn Kỳ Môn gồm những gì?
 link: Lập bàn đầy đủ 4 lớp → | #/tra-cuu/cong-cu?mode=lapban
-link: Quy trình 12 bước → | #/kien-thuc/quy-trinh-12-buoc
 link: Xem bảng Cửu Tinh · Bát Môn → | #/kien-thuc/bang-tra
 ---
 Bàn Kỳ Môn đặt trên chín cung Lạc Thư: Khảm 1 (Bắc), Khôn 2 (Tây Nam), Chấn 3 (Đông), Tốn 4 (Đông Nam), Trung 5, Càn 6 (Tây Bắc), Đoài 7 (Tây), Cấn 8 (Đông Bắc), Ly 9 (Nam). Trên mỗi cung chồng bốn lớp ký hiệu:

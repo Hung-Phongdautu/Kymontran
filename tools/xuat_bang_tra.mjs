@@ -1,4 +1,4 @@
-// Xuất các bảng tra của quy trình 12 bước ra data/*.csv (mở được bằng Excel, Google Sheets).
+// Quy tắc tính và tra cứu của mô-đun.
 //     node tools/xuat_bang_tra.mjs           ghi lại data/
 //     node tools/xuat_bang_tra.mjs --check   báo lỗi nếu data/ chưa khớp với lib/
 // Số liệu lấy thẳng từ lib/bang-tra.js và các mô-đun bước, nên bảng luôn khớp với trang.

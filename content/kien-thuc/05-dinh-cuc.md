@@ -5,7 +5,7 @@ link: Tìm Phù đầu → | #/tra-cuu/phu-dau
 link: Tra Cục số theo tiết khí → | #/tra-cuu/cuc-so
 link: Siêu thần, Tiếp khí là gì? → | #/faq/hoi-dap
 ---
-Định cục là xác định bàn đang thuộc Dương độn hay Âm độn và mang Cục số mấy (1–9). Trình tự gồm bốn bước:
+Định cục là xác định bàn đang thuộc Dương độn hay Âm độn và mang Cục số mấy (1–9). Việc xác định dựa trên bốn yếu tố:
 
 - **Đổi giờ** — từ Thiên can của ngày suy ra Can Chi của giờ bằng Ngũ Tý Độn.
 - **Xác định tiết khí** — từ Đông chí đến Mang chủng là Dương độn; từ Hạ chí đến Đại tuyết là Âm độn.

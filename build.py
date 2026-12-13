@@ -10,7 +10,7 @@
 Nguồn (bố cục giống các dự án lập bàn Kỳ Môn: lib/ tính toán, views/ khung trang, public/ giao diện):
     views/index.html           khung trang, chứa các chỗ giữ chỗ {{...}}
     public/css/style.css       toàn bộ CSS                                   -> {{styles}}
-    lib/*.js                   bộ máy lập trận 12 bước (thứ tự ở LIB)        -> {{script}}
+    lib/*.js                   bộ máy lập trận (thứ tự ở LIB)               -> {{script}}
     public/js/*.js             mã giao diện (thứ tự ở GIAO_DIEN)             -> {{script}}
     public/img/<tên tệp>       ảnh, nhúng dạng data URI                      -> {{asset:<tên tệp>}}
     content/kien-thuc/*.md     bài viết Kiến Thức                            -> {{kien-thuc}}
@@ -139,13 +139,18 @@ def linked_asset(name):
     return f"img/{name}"
 
 
+def strip_line_comments(text):
+    """Bỏ các dòng chú thích riêng lẻ khi nhúng JavaScript vào trang."""
+    return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("//"))
+
+
 def build(linked_assets=False):
     """linked_assets=True (bản đưa lên mạng): ảnh trỏ tới img/<tên tệp> thay vì nhúng, để trang nhẹ khi mở trên điện thoại."""
     page = read(ROOT / "views" / "index.html")
     parts = {
         "styles": read(ROOT / "public" / "css" / "style.css").strip("\n"),
-        "script": "\n".join([read(ROOT / "lib" / f).strip("\n") for f in LIB] +
-                             [read(ROOT / "public" / "js" / f).strip("\n") for f in GIAO_DIEN]),
+        "script": "\n".join([strip_line_comments(read(ROOT / "lib" / f).strip("\n")) for f in LIB] +
+                             [strip_line_comments(read(ROOT / "public" / "js" / f).strip("\n")) for f in GIAO_DIEN]),
         "kien-thuc": render_articles(),
     }
     for key, value in parts.items():

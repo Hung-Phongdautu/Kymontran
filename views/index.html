@@ -157,7 +157,7 @@
   <div class="sec-head center"><div class="kicker">Tính năng</div><h2>Tính Năng Nổi Bật</h2><p>Từ tra cứu nhanh đến học sâu cổ pháp — mọi thứ bắt đầu từ việc định cục đúng.</p></div>
   <div class="cards3">
     <a class="card" href="#/tra-cuu/tra-nhanh"><div class="iconbox ib-mint">🧭</div><h3>Tra cứu Định cục</h3><p>Chọn Can ngày + giờ để ra Can Chi giờ theo Ngũ Tý Độn; chọn tiết khí + nguyên để ra Âm/Dương độn và Cục số 1–9, tức thì, không cần tra bảng giấy.</p><span class="more">Dùng công cụ →</span></a>
-    <a class="card" href="#/tra-cuu/cong-cu?mode=lapban"><div class="iconbox ib-sky">☯</div><h3>Bàn Kỳ Môn đầy đủ 4 lớp</h3><p>Lập bàn đủ 12 bước: Địa bàn, Thiên bàn, Nhân bàn, Thần bàn cùng Mã Tinh, Không Vong, Bát Thần Địa bàn và Ám Can. Bấm vào từng cung để xem chi tiết.</p><span class="more">Lập bàn đầy đủ →</span></a>
+    <a class="card" href="#/tra-cuu/cong-cu?mode=lapban"><div class="iconbox ib-sky">☯</div><h3>Bàn Kỳ Môn đầy đủ 4 lớp</h3><p>Lập bàn gồm Địa bàn, Thiên bàn, Nhân bàn, Thần bàn cùng Mã Tinh, Không Vong, Bát Thần Địa bàn và Ám Can. Bấm vào từng cung để xem chi tiết.</p><span class="more">Lập bàn đầy đủ →</span></a>
     <a class="card" href="#/tra-cuu/cong-cu?mode=dudoan"><div class="iconbox ib-rose">📜</div><h3>Luận giải &amp; Dụng thần</h3><p>Ngoài 4 phần Hiện trạng — Dự đoán — Triển vọng — Kết luận, trang còn chỉ rõ Dụng thần theo lĩnh vực, cung Dụng thần rơi vào, Trực Phù / Trực Sử và các cách cục nổi bật trong bàn.</p><span class="more">Thử luận giải →</span></a>
   </div>
 </div></section>
@@ -185,7 +185,7 @@
 <div class="page-head"><div class="wrap">
   <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Tra Cứu</b></div>
   <h1>Tra Cứu <em>Kỳ Môn</em></h1>
-  <p>Dự đoán, chọn ngày và lập bàn Kỳ Môn đầy đủ: Địa bàn, Thiên bàn, Cửu Tinh, Bát Môn, Bát Thần cùng Trực Phù — Trực Sử và Dụng thần theo lĩnh vực. Bàn được lập theo quy trình 12 bước — Tứ trụ, tiết khí, Phù đầu, Cục số đến Mã Tinh, Không Vong và Ám Can — và mỗi bước đều được ghi lại ngay dưới bàn.</p>
+  <p>Dự đoán, chọn ngày và lập bàn Kỳ Môn đầy đủ: Địa bàn, Thiên bàn, Cửu Tinh, Bát Môn, Bát Thần cùng Trực Phù — Trực Sử và Dụng thần theo lĩnh vực. Mỗi lớp ký hiệu trên bàn được tính từ giờ và tiết khí, kèm các thông tin diễn giải cần thiết để xem nhanh.</p>
 </div></div>
 
 <section id="muc-cong-cu"><div class="wrap">
@@ -227,7 +227,6 @@
       <details class="rbox km-qd" id="kmQuyDoi"><summary>Quy đổi giờ của bàn này</summary><div id="kmQuyDoiBody"></div></details>
       <div class="km-board" aria-label="Bàn Kỳ Môn đầy đủ 9 cung"><div class="km-grid" id="kmGrid"></div></div>
       <div class="km-legend"><span><strong>Thần</strong> = Bát Thần</span><span><strong>Tinh</strong> = Cửu Tinh (Thiên bàn)</span><span><strong>Môn</strong> = Bát Môn</span><span><strong>Thiên Can</strong> đi theo Tinh · <strong>Địa Can</strong> cố định theo Cục</span><span><strong>Ám can</strong>, <strong>Ám thần</strong> = Ám Can và Bát Thần Địa bàn</span><span><strong>Mã</strong> = Mã Tinh · <strong>KV</strong> = Không Vong</span><span>Viền đỏ = cung Dụng thần · Bấm vào cung để xem chi tiết</span></div>
-      <details class="rbox km-steps" id="kmSteps"><summary>Trình tự 12 bước của bàn này</summary><ol id="kmStepList"></ol></details>
       <div class="rbox km-detail" id="palaceDetail"><h4>Chi tiết cung</h4><p>Bấm vào một cung trên bàn để xem Tinh, Môn, Thần, Thiên/Địa Can và ý nghĩa của cung đó trong bàn này.</p></div>
       <div class="result-grid">
         <div class="rbox full" id="rDaysBox" hidden><h4>Ngày gợi ý — 10 ngày tới, cùng khung giờ</h4><p id="rDaysNote"></p><div class="day-list" id="rDays"></div></div>
@@ -239,89 +238,89 @@
         <div class="rbox"><h4>Dụng thần &amp; cách cục</h4><p id="rDung"></p></div>
         <div class="rbox"><h4>Đọc bàn nhanh</h4><p id="rRead"></p></div>
       </div>
-      <p class="note" style="margin-top:12px">Bàn được an theo lối Chuyển bàn, đúng 12 bước của tài liệu Quy trình lập trận. Giờ giao tiết lấy từ bảng Thọ Tinh vạn niên lịch (1900 – 2100, chính xác tới phút), Nguyên theo Phù đầu của ngày. Nơi lập trận, giờ Mặt Trời thật và quy ước giờ Tý chọn trong mục Quy đổi giờ; mở “Quy đổi giờ của bàn này” để xem giờ đã dùng. Trang chưa áp dụng phép Đặt nhuận khi Siêu thần quá 9 ngày — khi luận việc hệ trọng nên đối chiếu thêm lịch vạn niên.</p>
+      <p class="note" style="margin-top:12px">Bàn được an theo lối Chuyển bàn, với các quy tắc cổ pháp được áp dụng nhất quán. Giờ giao tiết lấy từ bảng Thọ Tinh vạn niên lịch (1900 – 2100, chính xác tới phút), Nguyên theo Phù đầu của ngày. Nơi lập trận, giờ Mặt Trời thật và quy ước giờ Tý chọn trong mục Quy đổi giờ; mở “Quy đổi giờ của bàn này” để xem giờ đã dùng. Trang chưa áp dụng phép Đặt nhuận khi Siêu thần quá 9 ngày — khi luận việc hệ trọng nên đối chiếu thêm lịch vạn niên.</p>
     </div>
   </div>
 </div></section>
 
 <section class="alt" id="muc-tra-nhanh"><div class="wrap">
-  <div class="sec-head"><div class="kicker">Bàn làm việc</div><h2>Mười hai mô-đun lập trận</h2><p>Mỗi thẻ là một bước của quy trình, chạy riêng bằng dữ liệu nhập vào thẻ đó và gọi đúng một mô-đun trong <code>lib/</code>. Đổi dữ liệu là thẻ tính lại ngay. Các thẻ mở sẵn ví dụ của tài liệu: Dương độn 3 cục, giờ Canh Ngọ.</p></div>
-  <div class="mod-bar"><button type="button" class="btn btn-ghost" id="modTuBan" disabled>Điền dữ liệu từ bàn vừa lập</button><button type="button" class="btn btn-ghost" id="modViDu">Đặt lại ví dụ của tài liệu</button><span class="note" id="modBarNote">Lập trận ở công cụ phía trên để điền dữ liệu của bàn đó vào cả 13 thẻ.</span></div>
+  <div class="sec-head"><div class="kicker">Bàn làm việc</div><h2>Công cụ tra nhanh</h2><p>Mỗi thẻ là một công cụ độc lập, nhận dữ liệu riêng và hiển thị kết quả tương ứng. Đổi dữ liệu là thẻ tính lại ngay. Các thẻ mở sẵn ví dụ của tài liệu: Dương độn 3 cục, giờ Canh Ngọ.</p></div>
+  <div class="mod-bar"><button type="button" class="btn btn-ghost" id="modTuBan" disabled>Điền dữ liệu từ bàn vừa lập</button><button type="button" class="btn btn-ghost" id="modViDu">Đặt lại ví dụ</button><span class="note" id="modBarNote">Lập trận ở công cụ phía trên để điền dữ liệu của bàn đó vào các thẻ.</span></div>
   <div class="mod-grid">
     <article class="card mod-card" id="muc-mo-dun-b1" data-mo-dun="mo-dun-b1">
-      <div class="mod-head"><span class="mod-step">Bước 1</span><h3>Tứ trụ và tiết khí</h3></div>
+      <div class="mod-head"><h3>Tứ trụ và tiết khí</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b01-tu-tru.js</code> · hàm <code>KM.B1.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b1-time">Thời điểm (giờ đồng hồ tại nơi lập trận)</label><input type="datetime-local" id="mo-dun-b1-time" data-vao="time"></div></div><p class="note">Dùng các tùy chọn trong mục Quy đổi giờ của công cụ lập trận ở trên.</p>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-doi-gio" data-mo-dun="doi-gio">
-      <div class="mod-head"><span class="mod-step">Bước 1</span><h3>Ngũ Tý Độn — đổi giờ</h3></div>
+      <div class="mod-head"><h3>Ngũ Tý Độn — đổi giờ</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b01-tu-tru.js</code> · hàm <code>KM.B1.nguTyDon</code></p>
       <div class="mod-in"><div><label class="fl" for="doi-gio-can">Thiên can của ngày</label><select id="doi-gio-can" data-vao="can"></select></div><div><label class="fl" for="doi-gio-chi">Giờ</label><select id="doi-gio-chi" data-vao="chi"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-phu-dau" data-mo-dun="phu-dau">
-      <div class="mod-head"><span class="mod-step">Bước 2</span><h3>Phù đầu, Tam nguyên, Cục số</h3></div>
+      <div class="mod-head"><h3>Phù đầu, Tam nguyên, Cục số</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b02-phu-dau.js</code> · hàm <code>KM.B2.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="phu-dau-ngay">Can Chi của ngày</label><select id="phu-dau-ngay" data-vao="ngay"></select></div><div id="muc-cuc-so"><label class="fl" for="phu-dau-tiet">Tiết khí</label><select id="phu-dau-tiet" data-vao="tiet"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b3" data-mo-dun="mo-dun-b3">
-      <div class="mod-head"><span class="mod-step">Bước 3</span><h3>An Thiên Can Địa bàn</h3></div>
+      <div class="mod-head"><h3>An Thiên Can Địa bàn</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b03-dia-ban.js</code> · hàm <code>KM.B3.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b3-don">Độn</label><select id="mo-dun-b3-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b3-cuc">Cục số</label><select id="mo-dun-b3-cuc" data-vao="cuc"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-tuan-thu" data-mo-dun="tuan-thu">
-      <div class="mod-head"><span class="mod-step">Bước 4</span><h3>Tuần thủ và Cờ</h3></div>
+      <div class="mod-head"><h3>Tuần thủ và Cờ</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b04-tuan-thu.js</code> · hàm <code>KM.B4.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="tuan-thu-gio">Can Chi của giờ</label><select id="tuan-thu-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b5" data-mo-dun="mo-dun-b5">
-      <div class="mod-head"><span class="mod-step">Bước 5</span><h3>Đại Trực Phù và Trực Sử</h3></div>
+      <div class="mod-head"><h3>Đại Trực Phù và Trực Sử</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b05-truc-phu-su.js</code> · hàm <code>KM.B5.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b5-don">Độn</label><select id="mo-dun-b5-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b5-cuc">Cục số</label><select id="mo-dun-b5-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b5-gio">Can Chi của giờ</label><select id="mo-dun-b5-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b6" data-mo-dun="mo-dun-b6">
-      <div class="mod-head"><span class="mod-step">Bước 6</span><h3>Thiên bàn — Cửu Tinh và Can</h3></div>
+      <div class="mod-head"><h3>Thiên bàn — Cửu Tinh và Can</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b06-thien-ban.js</code> · hàm <code>KM.B6.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b6-don">Độn</label><select id="mo-dun-b6-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b6-cuc">Cục số</label><select id="mo-dun-b6-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b6-gio">Can Chi của giờ</label><select id="mo-dun-b6-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b7" data-mo-dun="mo-dun-b7">
-      <div class="mod-head"><span class="mod-step">Bước 7</span><h3>Nhân bàn — Bát Môn</h3></div>
+      <div class="mod-head"><h3>Nhân bàn — Bát Môn</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b07-nhan-ban.js</code> · hàm <code>KM.B7.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b7-don">Độn</label><select id="mo-dun-b7-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b7-cuc">Cục số</label><select id="mo-dun-b7-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b7-gio">Can Chi của giờ</label><select id="mo-dun-b7-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b8" data-mo-dun="mo-dun-b8">
-      <div class="mod-head"><span class="mod-step">Bước 8</span><h3>Thần bàn — Bát Thần</h3></div>
+      <div class="mod-head"><h3>Thần bàn — Bát Thần</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b08-than-ban.js</code> · hàm <code>KM.B8.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b8-don">Độn</label><select id="mo-dun-b8-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b8-cuc">Cục số</label><select id="mo-dun-b8-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b8-gio">Can Chi của giờ</label><select id="mo-dun-b8-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-ma-tinh" data-mo-dun="ma-tinh">
-      <div class="mod-head"><span class="mod-step">Bước 9</span><h3>Mã Tinh</h3></div>
+      <div class="mod-head"><h3>Mã Tinh</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b09-ma-tinh.js</code> · hàm <code>KM.B9.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="ma-tinh-chi">Giờ</label><select id="ma-tinh-chi" data-vao="chi"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-khong-vong" data-mo-dun="khong-vong">
-      <div class="mod-head"><span class="mod-step">Bước 10</span><h3>Không Vong</h3></div>
+      <div class="mod-head"><h3>Không Vong</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b10-khong-vong.js</code> · hàm <code>KM.B10.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="khong-vong-gio">Can Chi của giờ</label><select id="khong-vong-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b11" data-mo-dun="mo-dun-b11">
-      <div class="mod-head"><span class="mod-step">Bước 11</span><h3>Bát Thần Địa bàn (Ám thần)</h3></div>
+      <div class="mod-head"><h3>Bát Thần Địa bàn (Ám thần)</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b11-than-dia-ban.js</code> · hàm <code>KM.B11.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b11-don">Độn</label><select id="mo-dun-b11-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b11-cuc">Cục số</label><select id="mo-dun-b11-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b11-gio">Can Chi của giờ</label><select id="mo-dun-b11-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
     </article>
     <article class="card mod-card" id="muc-mo-dun-b12" data-mo-dun="mo-dun-b12">
-      <div class="mod-head"><span class="mod-step">Bước 12</span><h3>Ám Can</h3></div>
+      <div class="mod-head"><h3>Ám Can</h3></div>
       <p class="mod-src">Mô-đun <code>lib/b12-am-can.js</code> · hàm <code>KM.B12.tinh</code></p>
       <div class="mod-in"><div><label class="fl" for="mo-dun-b12-don">Độn</label><select id="mo-dun-b12-don" data-vao="don"></select></div><div><label class="fl" for="mo-dun-b12-cuc">Cục số</label><select id="mo-dun-b12-cuc" data-vao="cuc"></select></div><div><label class="fl" for="mo-dun-b12-gio">Can Chi của giờ</label><select id="mo-dun-b12-gio" data-vao="gio"></select></div></div>
       <div class="mod-out" aria-live="polite"></div>
@@ -335,7 +334,7 @@
 <div class="page-head"><div class="wrap">
   <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Hướng Dẫn</b></div>
   <h1>Hướng Dẫn <em>Sử Dụng</em></h1>
-  <p>Đi đúng trình tự — định cục chuẩn là nền của mọi luận giải.</p>
+  <p>Định cục chuẩn là nền của mọi luận giải.</p>
 </div></div>
 
 <section><div class="wrap">
@@ -412,7 +411,7 @@
 </div></div>
 
 <section><div class="wrap">
-  <div class="card" id="muc-gioi-thieu" style="margin-bottom:26px"><div class="about-brand"><img src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn — vòng Thái cực âm dương với nét thư pháp"><div><h3 style="margin-top:0">Về Trận Pháp Kỳ Môn</h3><p>Trận Pháp Kỳ Môn là trang học &amp; thực hành Kỳ Môn Độn Giáp theo cổ pháp, lấy <strong>Định cục</strong> làm nền: hệ thống tự đổi giờ bằng Ngũ Tý Độn, xác định tiết khí, Âm/Dương độn, Tam nguyên và Cục số phía sau mỗi lần tra cứu, trước mọi luận giải. Biểu tượng của trang là vòng Thái cực âm dương ôm nét thư pháp — âm dương tương sinh, sơn thủy tương hợp, đúng tinh thần “định cục trước, luận việc sau”. Bàn trận được lập trình đúng theo tài liệu “Quy trình lập trận Kỳ Môn Độn Giáp” 12 bước do Trận Pháp Kỳ Môn biên soạn, vận hành trong các công cụ của trang.</p><p style="margin-top:10px"><a href="#/tra-cuu"><strong>Mở trang Tra Cứu →</strong></a> &nbsp;·&nbsp; <a href="#/huong-dan"><strong>Xem Hướng dẫn sử dụng →</strong></a> &nbsp;·&nbsp; <a href="#/faq/ban-quyen"><strong>Bản quyền &amp; nguồn tham khảo →</strong></a></p></div></div></div>
+  <div class="card" id="muc-gioi-thieu" style="margin-bottom:26px"><div class="about-brand"><img src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn — vòng Thái cực âm dương với nét thư pháp"><div><h3 style="margin-top:0">Về Trận Pháp Kỳ Môn</h3><p>Trận Pháp Kỳ Môn là trang học &amp; thực hành Kỳ Môn Độn Giáp theo cổ pháp, lấy <strong>Định cục</strong> làm nền: hệ thống tự đổi giờ bằng Ngũ Tý Độn, xác định tiết khí, Âm/Dương độn, Tam nguyên và Cục số phía sau mỗi lần tra cứu, trước mọi luận giải. Biểu tượng của trang là vòng Thái cực âm dương ôm nét thư pháp — âm dương tương sinh, sơn thủy tương hợp, đúng tinh thần “định cục trước, luận việc sau”. Bàn trận được lập trình theo các nguyên tắc Kỳ Môn cổ pháp, vận hành trong các công cụ của trang.</p><p style="margin-top:10px"><a href="#/tra-cuu"><strong>Mở trang Tra Cứu →</strong></a> &nbsp;·&nbsp; <a href="#/huong-dan"><strong>Xem Hướng dẫn sử dụng →</strong></a> &nbsp;·&nbsp; <a href="#/faq/ban-quyen"><strong>Bản quyền &amp; nguồn tham khảo →</strong></a></p></div></div></div>
   <div class="sec-head" id="muc-hoi-dap"><div class="kicker">FAQ</div><h2>Câu hỏi thường gặp</h2></div>
   <details open><summary>Vì sao phải định cục trước khi luận quẻ?</summary><p>Cục số quyết định cách an Lục Nghi — Tam Kỳ trên cửu cung. Sai cục là sai toàn bộ bàn, nên khâu định cục (đổi giờ, xác định tiết khí, Tam nguyên, Cục số) luôn được hệ thống xử lý trước mọi luận giải.</p></details>
   <details><summary>Ngũ Tý Độn dùng để làm gì?</summary><p>Để suy ra Thiên can của giờ từ Thiên can của ngày. Biết ngày là Giáp Tý chẳng hạn, ca quyết “Giáp Kỷ hoàn gia Giáp” cho giờ Tý là Giáp Tý, đếm thuận sẽ ra mọi giờ trong ngày — ví dụ 15h (giờ Thân) là Nhâm Thân.</p></details>
