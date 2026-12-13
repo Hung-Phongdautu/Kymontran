@@ -3,7 +3,8 @@
 
     python3 build.py              # ghi index.html
     python3 build.py --check      # báo lỗi nếu index.html chưa khớp với nguồn
-    python3 build.py --site _site # ghi thêm thư mục để đưa lên mạng (GitHub Pages)
+    python3 build.py --site dist  # ghi thêm thư mục để đưa lên mạng (Cloudflare Pages hoặc GitHub Pages),
+                                  # kèm các tệp web app trong public/pwa/ (manifest, sw.js, biểu tượng, _headers)
     python3 build.py --demo       # ghi demo.html: bản chạy thử có nút AI trả về nội dung minh họa
 
 Nguồn (bố cục giống các dự án lập bàn Kỳ Môn: lib/ tính toán, views/ khung trang, public/ giao diện):
@@ -18,6 +19,7 @@ Chỉ dùng thư viện chuẩn của Python 3.
 © 2026 Trận Pháp Kỳ Môn. Bảo lưu mọi quyền — xem tệp LICENSE.
 """
 import base64
+import hashlib
 import html
 import mimetypes
 import re
@@ -131,7 +133,14 @@ def data_uri(name):
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
-def build():
+def linked_asset(name):
+    if not (ROOT / "public" / "img" / name).is_file():
+        raise SystemExit(f"Thiếu tệp ảnh public/img/{name}")
+    return f"img/{name}"
+
+
+def build(linked_assets=False):
+    """linked_assets=True (bản đưa lên mạng): ảnh trỏ tới img/<tên tệp> thay vì nhúng, để trang nhẹ khi mở trên điện thoại."""
     page = read(ROOT / "views" / "index.html")
     parts = {
         "styles": read(ROOT / "public" / "css" / "style.css").strip("\n"),
@@ -147,7 +156,7 @@ def build():
     cache = {}
     page = re.sub(
         r"\{\{asset:([\w.-]+)\}\}",
-        lambda m: cache.setdefault(m.group(1), data_uri(m.group(1))),
+        lambda m: cache.setdefault(m.group(1), linked_asset(m.group(1)) if linked_assets else data_uri(m.group(1))),
         page,
     )
     left = re.search(r"\{\{[\w:.-]+\}\}", page)
@@ -167,14 +176,37 @@ def write_site(folder):
     """Ghi thư mục đưa lên mạng: trang chính, trang 404 và các tệp cho máy tìm kiếm."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    page = read(OUTPUT)
+    # Bản trên mạng: ảnh là tệp riêng (trình duyệt và sw.js lưu một lần), trang chỉ còn khoảng 200 KB.
+    page = build(linked_assets=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
+    images = folder / "img"
+    images.mkdir(exist_ok=True)
+    for path in sorted((ROOT / "public" / "img").iterdir()):
+        if path.is_file():
+            (images / path.name).write_bytes(path.read_bytes())
     # Địa chỉ gõ sai vẫn mở được trang (bộ định tuyến đưa về trang chủ).
     (folder / "404.html").write_text(page, encoding="utf-8")
     (folder / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
     # Báo cho GitHub Pages phục vụ nguyên trạng, không chạy Jekyll.
     (folder / ".nojekyll").write_text("", encoding="utf-8")
+    write_pwa(folder, page)
     return folder
+
+
+def write_pwa(folder, page):
+    """Tệp web app: manifest, bộ nhớ đệm sw.js (gắn phiên bản theo index.html), biểu tượng, _headers."""
+    pwa = ROOT / "public" / "pwa"
+    version = hashlib.sha256(page.encode("utf-8")).hexdigest()[:12]
+    sw = read(pwa / "sw.js")
+    if sw.count("{{phien-ban}}") != 1:
+        raise SystemExit("public/pwa/sw.js phải chứa đúng một {{phien-ban}}")
+    (folder / "sw.js").write_text(sw.replace("{{phien-ban}}", version), encoding="utf-8")
+    for name in ("manifest.webmanifest", "_headers"):
+        (folder / name).write_text(read(pwa / name), encoding="utf-8")
+    icons = folder / "icons"
+    icons.mkdir(exist_ok=True)
+    for path in sorted(pwa.glob("*.png")):
+        (icons / path.name).write_bytes(path.read_bytes())
 
 
 def write_demo():

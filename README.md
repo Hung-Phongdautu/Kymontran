@@ -67,7 +67,7 @@ npm run bang-tra               # xuất lại data/*.csv sau khi sửa lib/bang-
 npm run demo                   # ghi demo.html: bản chạy thử, nút AI trả về nội dung minh họa
 ```
 
-Hướng dẫn chạy trên máy, để kho riêng tư và đưa lên mạng khi cần: [KHOI-CHAY.md](KHOI-CHAY.md).
+Hướng dẫn chạy trên máy, để kho riêng tư và đưa lên mạng khi cần: [KHOI-CHAY.md](KHOI-CHAY.md). Đưa web app lên Cloudflare Pages với tên miền vocai.dev để cài lên điện thoại: [TRIEN-KHAI-CLOUDFLARE.md](TRIEN-KHAI-CLOUDFLARE.md).
 
 ## Thêm một bài Kiến Thức
 

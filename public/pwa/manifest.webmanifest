@@ -1,0 +1,19 @@
+{
+  "name": "Trận Pháp Kỳ Môn",
+  "short_name": "Kỳ Môn",
+  "description": "Học và thực hành Kỳ Môn Độn Giáp: lập bàn 9 cung, tra Cục số theo tiết khí, đổi giờ Ngũ Tý Độn và luận giải theo Dụng thần.",
+  "lang": "vi",
+  "id": "/",
+  "start_url": "/?nguon=man-hinh-chinh",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a2520",
+  "theme_color": "#0a2520",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

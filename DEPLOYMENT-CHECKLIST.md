@@ -9,4 +9,5 @@
 - [ ] Lời nhắc "kết quả mang tính tham khảo" vẫn hiển thị ở trang Tra Cứu và FAQ (xem [RESPONSIBLE-USE.md](RESPONSIBLE-USE.md)).
 - [ ] Ghi thay đổi vào [CHANGELOG.md](CHANGELOG.md).
 - [ ] Chạy `python3 server.py` và xem trang tại http://localhost:8000.
-- [ ] Lần đầu dùng GitHub Pages: làm theo mục B trong [KHOI-CHAY.md](KHOI-CHAY.md).
+- [ ] Lần đầu đưa lên Cloudflare Pages: làm theo [TRIEN-KHAI-CLOUDFLARE.md](TRIEN-KHAI-CLOUDFLARE.md) (hoặc GitHub Pages: mục B trong [KHOI-CHAY.md](KHOI-CHAY.md)).
+- [ ] Trên điện thoại thật: cài lên màn hình chính, mở lại khi tắt mạng.

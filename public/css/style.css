@@ -269,3 +269,12 @@ a.step:hover{border-color:var(--gold)}
 .mg-o.mg-tt{background:var(--surface2)}
 .mg-o.hl{background:var(--red-soft);box-shadow:inset 0 0 0 2px var(--red)}
 .mg-o.kv{background:var(--surface2);box-shadow:inset 0 0 0 2px var(--muted)}
+
+/* Gợi ý cài web app trên iPhone (chỉ hiện trong Safari trên iOS, khi chưa cài) */
+.cai-app{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;
+  background:var(--navy2);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:var(--shadow)}
+.cai-app[hidden]{display:none}
+.cai-app span{flex:1}
+.cai-app button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+.cai-app .cai-app-nut{background:var(--gold);color:#13251f;font-size:14px;font-weight:700;border-radius:999px;padding:8px 14px}
+.cai-app .cai-app-nut[hidden]{display:none}

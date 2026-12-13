@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2026-12-13 (web app cài lên điện thoại)
+
+- Trang thành web app: có manifest, biểu tượng, `sw.js` để mở khi mất mạng, và thanh gợi ý "Thêm vào Màn hình chính" (Safari trên iPhone) hoặc nút "Cài đặt" (Chrome trên Android).
+- `build.py --site dist` ghi thêm các tệp web app và để ảnh thành tệp riêng, nên trang đưa lên mạng giảm từ khoảng 5,8 MB xuống khoảng 200 KB.
+- Đưa lên Cloudflare Pages và gắn tên miền vocai.dev: xem [TRIEN-KHAI-CLOUDFLARE.md](TRIEN-KHAI-CLOUDFLARE.md).
+- Chân trang có liên kết tới vocai.dev.
+- Ghi chú: các mục cũ bên dưới nhắc `src/` và `tests/`; nay là `lib/` và `test/`.
+
 ## 2026-11-18 (tổ chức lại kho)
 
 - Bố cục kho theo vai trò, tham khảo cách chia của qfdk/qimen (không lấy mã):

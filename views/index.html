@@ -27,6 +27,13 @@
 <meta name="copyright" content="© 2026 Trận Pháp Kỳ Môn. Bảo lưu mọi quyền."/>
 <meta name="description" content="Trận Pháp Kỳ Môn — học và thực hành Kỳ Môn Độn Giáp: lập bàn 9 cung, tra Cục số theo tiết khí, đổi giờ Ngũ Tý Độn và luận giải theo Dụng thần."/>
 <link rel="icon" type="image/png" href="{{asset:logo.png}}"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0a2520"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Kỳ Môn"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <title>Trận Pháp Kỳ Môn — Kỳ Môn Độn Giáp: Lập Trận &amp; Tra Cứu Định Cục</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,8 +397,10 @@
 
 <footer><div class="wrap foot">
   <div style="display:flex;gap:14px;align-items:flex-start;max-width:560px"><img class="brand-logo brand-foot" src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn"><div><strong style="color:#fff;font-family:'Noto Serif',serif;font-size:17px">Trận Pháp Kỳ Môn</strong><br>Học &amp; thực hành Kỳ Môn Độn Giáp theo cổ pháp — bắt đầu từ Định cục.<br><span style="font-size:13px;opacity:.8">© 2026 Trận Pháp Kỳ Môn. Bảo lưu mọi quyền. Nội dung và mã nguồn do Trận Pháp Kỳ Môn tự biên soạn — xem <a href="#/faq/ban-quyen" style="text-decoration:underline">Bản quyền &amp; nguồn tham khảo</a>.</span></div></div>
-  <div><a href="#/tra-cuu" data-navlink="tra-cuu">Tra Cứu</a> · <a href="#/huong-dan" data-navlink="huong-dan">Hướng Dẫn</a> · <a href="#/bang-gia" data-navlink="bang-gia">Bảng Giá</a> · <a href="#/kien-thuc" data-navlink="kien-thuc">Kiến Thức</a> · <a href="#/faq/hoi-dap" data-navlink="faq">FAQ</a> · <a href="#/faq/ban-quyen">Bản quyền</a></div>
+  <div><a href="#/tra-cuu" data-navlink="tra-cuu">Tra Cứu</a> · <a href="#/huong-dan" data-navlink="huong-dan">Hướng Dẫn</a> · <a href="#/bang-gia" data-navlink="bang-gia">Bảng Giá</a> · <a href="#/kien-thuc" data-navlink="kien-thuc">Kiến Thức</a> · <a href="#/faq/hoi-dap" data-navlink="faq">FAQ</a> · <a href="#/faq/ban-quyen">Bản quyền</a><br><span style="font-size:13px;opacity:.8">Thuộc hệ sinh thái <a href="https://vocai.dev" target="_blank" rel="noopener" style="text-decoration:underline">Vọc AI · vocai.dev</a></span></div>
 </div></footer>
+
+<div class="cai-app" id="caiApp" hidden><span id="caiAppChu">Cài lên iPhone: bấm nút <strong>Chia sẻ</strong> rồi chọn <strong>Thêm vào Màn hình chính</strong>.</span><button type="button" class="cai-app-nut" id="caiAppNut" hidden>Cài đặt</button><button type="button" id="caiAppDong" aria-label="Đóng">×</button></div>
 
 <script>
 {{script}}
