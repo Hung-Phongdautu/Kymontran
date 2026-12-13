@@ -2,13 +2,13 @@
 // ===== Khung ứng dụng (màn hình điện thoại và khi cài lên màn hình chính) =====
 // Trên màn hình hẹp, trang hiện như một ứng dụng nhiều tầng thay vì một trang giới thiệu dài:
 //   thanh tiêu đề (nút Quay lại khi đang ở màn hình con) + thanh tab 5 mục ở đáy màn hình:
-//   Hôm nay · Hỏi Thầy · Lập bàn · Học · Cá nhân.
+//   Trang chủ · Lập trận · LUẬN (nút lớn ở giữa) · Lịch sử · Bài học. Cá nhân mở từ ảnh đại diện góc trái.
 // CSS quyết định khi nào khung ứng dụng hiện (style.css, mục "Khung ứng dụng");
-// tệp này chỉ cập nhật tiêu đề, tab đang chọn, màn hình Hôm nay và Nhật ký quẻ.
+// tệp này chỉ cập nhật tiêu đề, tab đang chọn, Trang chủ, chủ đề Luận quẻ và Lịch sử quẻ.
 // Dùng các hàm của app.js: tuyChon, cast, mode, KyMon, CUNG, CHI, cc, DOOR_NATURE, pad2.
 
-var APP_TAB_TEN = { home: 'Hôm nay', hoi: 'Hỏi Thầy', ban: 'Lập bàn', hoc: 'Học Kỳ Môn', toi: 'Cá nhân' };
-var APP_MAN_CON = { 'huong-dan': ['Hướng dẫn', '#/ca-nhan'], 'bang-gia': ['Bảng giá', '#/ca-nhan'],
+var APP_TAB_TEN = { home: 'Trang chủ', hoi: 'Luận quẻ', ban: 'Lập trận', lich: 'Lịch sử', hoc: 'Bài học', toi: 'Cá nhân' };
+var APP_MAN_CON = { 'ca-nhan': ['Cá nhân', '#/home'], 'huong-dan': ['Hướng dẫn', '#/ca-nhan'], 'bang-gia': ['Bảng giá', '#/ca-nhan'],
   'dang-ky': ['Đăng ký gói', '#/ca-nhan'], 'faq': ['Giới thiệu', '#/ca-nhan'] };
 var appVe = '#/home';
 
@@ -16,6 +16,7 @@ function tabCuaTrang(st) {
   if (st.route === 'home') return 'home';
   if (st.route === 'tra-cuu') return mode === 'lapban' ? 'ban' : 'hoi';
   if (st.route === 'kien-thuc') return 'hoc';
+  if (st.route === 'lich-su') return 'lich';
   return 'toi';
 }
 
@@ -33,8 +34,9 @@ function capNhatKhungApp(st) {
     a.classList.toggle('active', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  veDongHo();
   if (st.route === 'home') veHomNay(false);
-  if (st.route === 'ca-nhan') veNhatKy();
+  if (st.route === 'lich-su') veNhatKy();
 }
 
 document.getElementById('appBack').addEventListener('click', function () { if (appVe) location.hash = appVe; });
@@ -68,10 +70,14 @@ function veHomNay(epBuoc) {
   var tc = tuyChon(), g = KyMon.gioDongHo(bayGio, tc.muiGio);
   var b = KyMon.lapTran(new Date(bayGio), tc), tt = b.tuTru;
   var tsChat = xepGio(b).loai;
-  document.getElementById('hnNgay').textContent = 'Hôm nay ' + pad2(g.d) + '/' + pad2(g.m) + '/' + g.y + ' · ' + pad2(g.h) + ':' + pad2(g.mi);
-  document.getElementById('hnTieuDe').textContent = 'Giờ ' + CHI[b.chiGio] + ' — ' + (tsChat === 'cat' ? 'giờ thuận' : tsChat === 'hung' ? 'giờ nên thận trọng' : 'giờ trung bình');
-  document.getElementById('hnTomTat').textContent = 'Ngày ' + cc(tt.ngay) + ' · giờ ' + cc(tt.gio) + ' · Tiết ' + b.tenTiet + ' · ' +
-    (b.duong ? 'Dương' : 'Âm') + ' độn ' + b.cuc + ' cục. Trực Phù ' + b.trucPhu + ', Trực Sử ' + b.trucSu + '.';
+  document.getElementById('hnTruGio').textContent = cc(tt.gio);
+  document.getElementById('hnTruNgay').textContent = cc(tt.ngay);
+  document.getElementById('hnTruThang').textContent = cc(tt.thang);
+  document.getElementById('hnTruNam').textContent = cc(tt.nam);
+  document.getElementById('hnNgay').textContent = 'Tiết ' + b.tenTiet + ' · ' + (b.duong ? 'Dương' : 'Âm') + ' ' + b.cuc + ' cục';
+  document.getElementById('hnTieuDe').textContent = 'Giờ ' + CHI[b.chiGio] + ' · ' + (tsChat === 'cat' ? 'thuận' : tsChat === 'hung' ? 'thận trọng' : 'trung bình');
+  var hnThay = document.querySelector('.hn-thay'); if (hnThay) hnThay.setAttribute('data-chat', tsChat);
+  document.getElementById('hnTomTat').textContent = 'Trực Phù ' + b.trucPhu + ' · Trực Sử ' + b.trucSu + ' tới cung ' + CUNG[b.cungDenTS].ten + '. Bấm vào Thầy để hỏi việc.';
   document.getElementById('hnCuc').textContent = (b.duong ? 'Dương' : 'Âm') + ' ' + b.cuc + ' cục · giờ ' + cc(tt.gio);
 
   // 12 giờ trong ngày: lấy giữa mỗi giờ (0h, 2h, … 22h), xét Môn của Trực Sử.
@@ -108,6 +114,62 @@ function veHomNay(epBuoc) {
   document.getElementById('hnHuong').textContent = (tot.length ? 'Hướng thuận giờ này: ' + tot.join(', ') + '. ' : 'Giờ này chưa có hướng gặp Môn cát ngoài Không Vong. ') +
     (tranh.length ? 'Nên tránh: ' + tranh.join(', ') + '.' : '');
 }
+
+// Đồng hồ: giờ phút hiện tại, ngày dương lịch và số ngày trên nút lịch ở thanh tiêu đề.
+// Sang giờ Can Chi mới thì lập lại Trang chủ.
+var dongHoGio = -1;
+function veDongHo() {
+  var tc = tuyChon(), g = KyMon.gioDongHo(Date.now(), tc.muiGio);
+  document.getElementById('appNgay').textContent = g.d;
+  document.getElementById('hnDongHo').textContent = pad2(g.h) + ':' + pad2(g.mi);
+  document.getElementById('hnDl').textContent = pad2(g.d);
+  document.getElementById('hnTl').textContent = pad2(g.m);
+  document.getElementById('hnNl').textContent = g.y;
+  var gioChi = Math.floor(((g.h + 1) % 24) / 2);
+  if (dongHoGio >= 0 && gioChi !== dongHoGio && parseHash().route === 'home') veHomNay(true);
+  dongHoGio = gioChi;
+}
+setInterval(veDongHo, 20000);
+
+// ===== Luận quẻ: chủ đề hỏi =====
+// Mỗi chủ đề chọn sẵn lĩnh vực (Dụng thần) và gợi ý câu hỏi mẫu.
+var LUAN_CHU_DE = [
+  ['💼', 'Công việc', 'Công danh', 'Tháng này con có nên xin chuyển sang vị trí mới không?'],
+  ['❤', 'Tình cảm', 'Hôn nhân', 'Mối quan hệ hiện tại của con có tiến triển tốt không?'],
+  ['💰', 'Tài lộc', 'Tài vận', 'Khoản đầu tư con đang tính có nên xuống tiền tuần này không?'],
+  ['🏪', 'Kinh doanh', 'Kinh doanh', 'Hợp đồng với đối tác mới có nên ký trong tuần này không?'],
+  ['🩺', 'Sức khỏe', 'Bệnh tật', 'Đợt điều trị này của con có tiến triển tốt không?'],
+  ['🏠', 'Nhà cửa', 'Gia trạch', 'Con có nên mua căn nhà đang xem trong tháng này không?'],
+  ['⚖', 'Pháp lý', 'Pháp lý', 'Vụ việc con đang theo có kết quả có lợi không?'],
+  ['🔎', 'Tìm đồ', 'Thất vật', 'Món đồ con vừa mất có tìm lại được không, ở hướng nào?'],
+  ['✈', 'Đi xa', 'Xuất hành', 'Chuyến đi sắp tới của con có thuận lợi không?'],
+  ['📚', 'Học thi', 'Học tập', 'Kỳ thi sắp tới của con có đạt kết quả như mong muốn không?']
+];
+(function veChuDe() {
+  var hop = document.getElementById('luanChuDe');
+  if (!hop) return;
+  var chon = document.getElementById('fField'), hoi = document.getElementById('fQ');
+  function danhDau() {
+    hop.querySelectorAll('button').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-lv') === chon.value); });
+  }
+  LUAN_CHU_DE.forEach(function (c) {
+    var n = document.createElement('button');
+    n.type = 'button';
+    n.setAttribute('data-lv', c[2]);
+    n.innerHTML = '<span>' + c[0] + '</span>' + c[1];
+    n.addEventListener('click', function () {
+      chon.value = c[2];
+      chon.dispatchEvent(new Event('change', { bubbles: true }));
+      hoi.placeholder = 'Ví dụ: ' + c[3];
+      danhDau();
+      hoi.focus({ preventScroll: true });
+    });
+    hop.appendChild(n);
+  });
+  chon.addEventListener('change', danhDau);
+  window.addEventListener('hashchange', function () { setTimeout(danhDau, 0); });
+  danhDau();
+})();
 
 function moBanTai(gioLap) {
   document.getElementById('fTime').value = gioLap;

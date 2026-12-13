@@ -50,9 +50,9 @@
 <body>
 <header class="appbar" id="appBar" aria-label="Thanh tiêu đề ứng dụng">
   <button type="button" class="appbar-back" id="appBack" aria-label="Quay lại" hidden>‹</button>
-  <img class="appbar-logo" src="{{asset:logo.png}}" alt="">
-  <span class="appbar-title" id="appTitle">Hôm nay</span>
-  <a class="appbar-act" href="#/ca-nhan/goi" aria-label="Gói dùng">✦</a>
+  <a class="appbar-avatar" href="#/ca-nhan" aria-label="Cá nhân"><img src="{{asset:logo.png}}" alt=""></a>
+  <span class="appbar-title" id="appTitle">Trang chủ</span>
+  <a class="appbar-act" href="#/tra-cuu/cong-cu?mode=chonngay" aria-label="Chọn ngày"><span id="appNgay">--</span></a>
 </header>
 <header class="topbar"><div class="wrap topbar-in">
   <a class="brand" href="#/home" data-navlink="home"><img class="brand-logo" src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn — vòng Thái cực âm dương thư pháp"><span><b>Trận Pháp Kỳ Môn</b><span>Sơn thủy hữu tình · Lập trận · Định cục</span></span></a>
@@ -66,15 +66,39 @@
 <!-- ================= PAGE: HOME ================= -->
 <div class="page" data-page="home">
 <div class="app-only" id="muc-hom-nay"><div class="wrap hn">
-  <div class="hn-hero">
-    <small id="hnNgay">Hôm nay</small>
-    <h2 id="hnTieuDe">Đang lập trận giờ hiện tại…</h2>
-    <p id="hnTomTat"></p>
+  <div class="hn-ring">
+    <p class="hn-noi" id="hnNoi">Giờ Việt Nam · GMT+7</p>
+    <div class="hn-ring-in">
+      <div class="hn-cot">
+        <div class="hn-thoi"><small>Giờ</small><b id="hnTruGio">--</b></div>
+        <div class="hn-thoi"><small>Ngày</small><b id="hnTruNgay">--</b></div>
+        <div class="hn-thoi"><small>Tháng</small><b id="hnTruThang">--</b></div>
+        <div class="hn-thoi"><small>Năm</small><b id="hnTruNam">--</b></div>
+      </div>
+      <a class="hn-thay" href="#/tra-cuu/cong-cu?mode=dudoan" aria-label="Hỏi Thầy">
+        <span class="hn-thay-vong"></span>
+        <img src="{{asset:logo.png}}" alt="">
+        <b id="hnTieuDe">Đang lập trận…</b>
+        <small id="hnNgay"></small>
+      </a>
+      <div class="hn-cot">
+        <div class="hn-thoi"><small>Bây giờ</small><b id="hnDongHo">--:--</b></div>
+        <div class="hn-thoi"><small>Ngày</small><b id="hnDl">--</b></div>
+        <div class="hn-thoi"><small>Tháng</small><b id="hnTl">--</b></div>
+        <div class="hn-thoi"><small>Năm</small><b id="hnNl">--</b></div>
+      </div>
+    </div>
+    <p class="hn-tomtat" id="hnTomTat"></p>
   </div>
-  <div class="hn-actions">
-    <a class="hn-act" href="#/tra-cuu/cong-cu?mode=dudoan"><span>🔮</span><b>Hỏi Thầy</b><small>Hỏi một việc</small></a>
-    <a class="hn-act" href="#/tra-cuu/cong-cu?mode=chonngay"><span>📅</span><b>Chọn ngày</b><small>10 ngày tới</small></a>
-    <a class="hn-act" href="#/tra-cuu/cong-cu?mode=lapban"><span>☯</span><b>Lập bàn</b><small>Đủ 12 bước</small></a>
+  <div class="hn-chao">
+    <small>Thầy chào con</small>
+    <b>Đang băn khoăn một việc? Lập quẻ giờ này để Thầy xem giúp.</b>
+    <div class="hn-chip">
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Công danh">Công việc</a>
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Hôn nhân">Tình cảm</a>
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Tài vận">Tài lộc</a>
+      <a class="hn-chip-go" href="#/tra-cuu/cong-cu?mode=dudoan">Bắt đầu luận ›</a>
+    </div>
   </div>
   <div class="hn-card">
     <div class="hn-card-head"><h3>Giờ trong ngày</h3><small>Theo Trực Sử của từng giờ</small></div>
@@ -165,6 +189,12 @@
 </div></div>
 
 <section id="muc-cong-cu"><div class="wrap">
+  <div class="app-only luan-chao">
+    <small>Luận quẻ</small>
+    <h2>Con muốn hỏi Thầy việc gì?</h2>
+    <p>Chọn chủ đề, viết câu hỏi cụ thể: một việc, một quẻ. Thầy lập trận đúng giờ con hỏi rồi luận theo bàn.</p>
+    <div class="luan-chude" id="luanChuDe"></div>
+  </div>
   <div class="sec-head"><div class="kicker">Công cụ tra cứu</div><h2>Dự đoán · Chọn ngày · Lập bàn</h2><p>Chọn chế độ, nhập thời gian và câu hỏi cụ thể (tối đa 500 ký tự). Bản trình diễn này luận giải ngay trên trình duyệt để bạn trải nghiệm cấu trúc kết quả.</p></div>
   <div class="tabs">
     <button type="button" class="tab active" data-mode="dudoan">🔮 Dự đoán</button>
@@ -431,17 +461,32 @@
   <div class="cta-band"><div><h3>Chưa cần gói trả phí?</h3><p>Lập bàn và tra cứu định cục luôn miễn phí.</p></div><a class="btn btn-primary" href="#/tra-cuu">Mở trang Tra Cứu →</a></div>
 </div></section>
 </div>
-<!-- ================= PAGE: CA NHAN (app) ================= -->
-<div class="page" data-page="ca-nhan">
+<!-- ================= PAGE: LICH SU (app) ================= -->
+<div class="page" data-page="lich-su">
 <div class="page-head"><div class="wrap">
-  <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Cá Nhân</b></div>
-  <h1>Cá <em>Nhân</em></h1>
-  <p>Nhật ký quẻ, gói dùng, hướng dẫn và thông tin ứng dụng.</p>
+  <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Lịch Sử</b></div>
+  <h1>Lịch Sử <em>Quẻ</em></h1>
+  <p>Các quẻ đã lập trên máy này, mới nhất ở trên.</p>
 </div></div>
 <section><div class="wrap cn">
   <div class="cn-group" id="muc-nhat-ky">
     <h3>Nhật ký quẻ</h3>
     <div id="cnNhatKy" class="cn-nhatky"><p class="note">Chưa có quẻ nào. Mỗi lần bấm “Lập trận &amp; xem kết quả”, quẻ được lưu ngay trên máy này.</p></div>
+  </div>
+</div></section>
+</div>
+
+<!-- ================= PAGE: CA NHAN (app) ================= -->
+<div class="page" data-page="ca-nhan">
+<div class="page-head"><div class="wrap">
+  <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Cá Nhân</b></div>
+  <h1>Cá <em>Nhân</em></h1>
+  <p>Lịch sử quẻ, gói dùng, hướng dẫn và thông tin ứng dụng.</p>
+</div></div>
+<section><div class="wrap cn">
+  <div class="cn-group">
+    <h3>Quẻ đã lập</h3>
+    <a class="cn-row" href="#/lich-su"><span>🕘</span><b>Lịch sử quẻ</b><i>›</i></a>
   </div>
   <div class="cn-group" id="muc-goi">
     <h3>Gói dùng</h3>
@@ -460,11 +505,11 @@
 </main>
 
 <nav class="tabbar" id="tabBar" aria-label="Thanh tab ứng dụng">
-  <a href="#/home" data-tab="home"><span>☀</span><b>Hôm nay</b></a>
-  <a href="#/tra-cuu/cong-cu?mode=dudoan" data-tab="hoi"><span>🔮</span><b>Hỏi Thầy</b></a>
-  <a href="#/tra-cuu/cong-cu?mode=lapban" data-tab="ban"><span>☯</span><b>Lập bàn</b></a>
-  <a href="#/kien-thuc" data-tab="hoc"><span>📖</span><b>Học</b></a>
-  <a href="#/ca-nhan" data-tab="toi"><span>👤</span><b>Cá nhân</b></a>
+  <a href="#/home" data-tab="home"><span>⌂</span><b>Trang chủ</b></a>
+  <a href="#/tra-cuu/cong-cu?mode=lapban" data-tab="ban"><span>☯</span><b>Lập trận</b></a>
+  <a href="#/tra-cuu/cong-cu?mode=dudoan" data-tab="hoi" class="tab-luan"><span>LUẬN</span><b>Luận quẻ</b></a>
+  <a href="#/lich-su" data-tab="lich" ><span>🕘</span><b>Lịch sử</b></a>
+  <a href="#/kien-thuc" data-tab="hoc"><span>📖</span><b>Bài học</b></a>
 </nav>
 
 <footer><div class="wrap foot">
