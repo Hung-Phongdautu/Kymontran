@@ -142,8 +142,7 @@ var LUAN_CHU_DE = [
   ['🏠', 'Nhà cửa', 'Gia trạch', 'Con có nên mua căn nhà đang xem trong tháng này không?'],
   ['⚖', 'Pháp lý', 'Pháp lý', 'Vụ việc con đang theo có kết quả có lợi không?'],
   ['🔎', 'Tìm đồ', 'Thất vật', 'Món đồ con vừa mất có tìm lại được không, ở hướng nào?'],
-  ['✈', 'Đi xa', 'Xuất hành', 'Chuyến đi sắp tới của con có thuận lợi không?'],
-  ['📚', 'Học thi', 'Học tập', 'Kỳ thi sắp tới của con có đạt kết quả như mong muốn không?']
+  ['✈', 'Đi xa', 'Xuất hành', 'Chuyến đi sắp tới của con có thuận lợi không?']
 ];
 (function veChuDe() {
   var hop = document.getElementById('luanChuDe');
