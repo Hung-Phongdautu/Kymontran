@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2026-12-13 (tự động triển khai, vocai.dev/kymon)
+
+- Workflow `.github/workflows/cloudflare.yml`: mỗi lần `main` thay đổi, tự kiểm thử, dựng, đưa lên Cloudflare Pages và triển khai Worker `cong-vocai/` để app chạy ở `vocai.dev/kymon/`.
+- Workflow đọc địa chỉ pages.dev thật của dự án (`kymon-3g8.pages.dev`) thay vì tự ghép tên.
+- Manifest dùng đường dẫn tương đối để cài được khi app nằm dưới `/kymon/`.
+- Tên miền con riêng thành tùy chọn (biến `CF_DOMAIN`).
+
 ## 2026-12-13 (web app cài lên điện thoại)
 
 - Trang thành web app: có manifest, biểu tượng, `sw.js` để mở khi mất mạng, và thanh gợi ý "Thêm vào Màn hình chính" (Safari trên iPhone) hoặc nút "Cài đặt" (Chrome trên Android).

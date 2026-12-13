@@ -2,6 +2,25 @@
 
 Người dùng mở đường link (ví dụ `https://kymon.vocai.dev`) rồi lưu ra màn hình chính điện thoại. Không cần App Store hay Google Play.
 
+## Cách tự động (khuyên dùng)
+
+App chạy ở **https://vocai.dev/kymon/**. Workflow `.github/workflows/cloudflare.yml` tự kiểm thử, dựng trang, đưa lên Cloudflare Pages (dự án `kymon`, địa chỉ gốc `kymon-3g8.pages.dev`), rồi triển khai Worker `cong-vocai/` gắn đường dẫn `vocai.dev/kymon` vào app, mỗi khi nhánh `main` thay đổi. Chỉ cần làm một lần:
+
+1. **Token:** Cloudflare → ảnh đại diện → **My Profile** → **API Tokens** → tạo (hoặc sửa token đang dùng) với 4 quyền:
+   - `Account` · `Cloudflare Pages` · `Edit`
+   - `Account` · `Workers Scripts` · `Edit`
+   - `Zone` · `DNS` · `Edit` (Zone Resources: `vocai.dev`)
+   - `Zone` · `Workers Routes` · `Edit` (Zone Resources: `vocai.dev`)
+2. **Account ID:** Cloudflare → **Workers & Pages** → cột bên phải có **Account ID**.
+3. **GitHub:** repo → **Settings** → **Secrets and variables** → **Actions**, đặt 2 secret `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` (sửa token thì cập nhật lại secret).
+4. **Chạy:** tab **Actions** → **Triển khai Cloudflare Pages** → **Run workflow**.
+
+Lưu ý:
+- vocai.dev phải có bản ghi DNS bật proxy (đám mây cam). Chưa có bản ghi nào thì workflow tự tạo bản ghi giữ chỗ; đã có mà chưa bật proxy thì workflow cảnh báo để anh bật.
+- Worker chỉ nhận `vocai.dev/kymon*`, mọi trang khác của vocai.dev giữ nguyên.
+- Muốn thêm tên miền con riêng (ví dụ `kymon.vocai.dev`): đặt biến `CF_DOMAIN` ở tab **Variables**.
+- Dùng cách này thì **không** làm các mục 1 và 2 bên dưới (cách làm tay).
+
 ## 1. Tạo dự án Pages (làm một lần)
 
 1. Vào Cloudflare → **Workers & Pages** → **Create** → tab **Pages** → **Connect to Git**.
