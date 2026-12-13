@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" href="{{asset:logo.png}}"/>
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
-<meta name="theme-color" content="#0a2520"/>
+<meta name="theme-color" content="#070d1c"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="Kỳ Môn"/>
@@ -48,6 +48,12 @@
 </style>
 </head>
 <body>
+<header class="appbar" id="appBar" aria-label="Thanh tiêu đề ứng dụng">
+  <button type="button" class="appbar-back" id="appBack" aria-label="Quay lại" hidden>‹</button>
+  <a class="appbar-avatar" href="#/ca-nhan" aria-label="Cá nhân"><img src="{{asset:thay-ai.jpg}}" alt=""></a>
+  <span class="appbar-title" id="appTitle">Trang chủ</span>
+  <a class="appbar-act" href="#/tra-cuu/cong-cu?mode=chonngay" aria-label="Chọn ngày"><span id="appNgay">--</span></a>
+</header>
 <header class="topbar"><div class="wrap topbar-in">
   <a class="brand" href="#/home" data-navlink="home"><img class="brand-logo" src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn — vòng Thái cực âm dương thư pháp"><span><b>Trận Pháp Kỳ Môn</b><span>Sơn thủy hữu tình · Lập trận · Định cục</span></span></a>
   <nav class="main" aria-label="Điều hướng chính">
@@ -59,6 +65,61 @@
 <main>
 <!-- ================= PAGE: HOME ================= -->
 <div class="page" data-page="home">
+<div class="app-only" id="muc-hom-nay"><div class="wrap hn">
+  <div class="hn-ring">
+    <p class="hn-noi" id="hnNoi">Giờ Việt Nam · GMT+7</p>
+    <div class="hn-ring-in">
+      <div class="hn-cot">
+        <div class="hn-thoi"><small>Giờ</small><b id="hnTruGio">--</b></div>
+        <div class="hn-thoi"><small>Ngày</small><b id="hnTruNgay">--</b></div>
+        <div class="hn-thoi"><small>Tháng</small><b id="hnTruThang">--</b></div>
+        <div class="hn-thoi"><small>Năm</small><b id="hnTruNam">--</b></div>
+      </div>
+      <a class="hn-thay" href="#/tra-cuu/cong-cu?mode=dudoan" aria-label="Hỏi Thầy">
+        <span class="hn-thay-vong"></span>
+        <img src="{{asset:thay-ai.jpg}}" alt="">
+        <b id="hnTieuDe">Đang lập trận…</b>
+        <small id="hnNgay"></small>
+      </a>
+      <div class="hn-cot">
+        <div class="hn-thoi"><small>Bây giờ</small><b id="hnDongHo">--:--</b></div>
+        <div class="hn-thoi"><small>Ngày</small><b id="hnDl">--</b></div>
+        <div class="hn-thoi"><small>Tháng</small><b id="hnTl">--</b></div>
+        <div class="hn-thoi"><small>Năm</small><b id="hnNl">--</b></div>
+      </div>
+    </div>
+    <p class="hn-tomtat" id="hnTomTat"></p>
+  </div>
+  <div class="hn-chao">
+    <small>Thầy chào con</small>
+    <b>Đang băn khoăn một việc? Lập quẻ giờ này để Thầy xem giúp.</b>
+    <div class="hn-chip">
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Công danh">Công việc</a>
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Hôn nhân">Tình cảm</a>
+      <a href="#/tra-cuu/cong-cu?mode=dudoan&amp;linhvuc=Tài vận">Tài lộc</a>
+      <a class="hn-chip-go" href="#/tra-cuu/cong-cu?mode=dudoan">Bắt đầu luận ›</a>
+    </div>
+  </div>
+  <div class="hn-card">
+    <div class="hn-card-head"><h3>Giờ trong ngày</h3><small>Theo Trực Sử của từng giờ</small></div>
+    <div class="hn-gio" id="hnGio"></div>
+    <p class="hn-note">Xanh: Trực Sử là Môn cát (Khai, Hưu, Sinh) tới cung không gặp Không Vong (KV) hay Môn bức. Đỏ: Môn hung (Thương, Tử, Kinh). Còn lại là trung bình. Bấm một giờ để lập bàn giờ đó.</p>
+  </div>
+  <div class="hn-card">
+    <div class="hn-card-head"><h3>Bàn giờ này</h3><small id="hnCuc"></small></div>
+    <div class="hn-ban" id="hnBan"></div>
+    <p class="hn-note" id="hnHuong"></p>
+  </div>
+  <div class="hn-card">
+    <div class="hn-card-head"><h3>Học nhanh</h3><a href="#/kien-thuc">Xem tất cả</a></div>
+    <div class="hn-list">
+      <a href="#/kien-thuc/ky-mon-la-gi"><b>Kỳ Môn Độn Giáp là gì?</b><span>Tên gọi, lịch sử, cấu trúc bàn</span></a>
+      <a href="#/kien-thuc/cau-truc-ban"><b>Một bàn Kỳ Môn gồm những gì</b><span>9 cung và các lớp ký hiệu</span></a>
+      <a href="#/huong-dan"><b>Hướng dẫn sử dụng</b><span>Bốn bước để hỏi một việc</span></a>
+    </div>
+  </div>
+</div></div>
+<div class="web-only">
 <div class="hero"><div class="wrap hero-grid">
   <div>
     <span class="pill"><img src="{{asset:logo.png}}" alt=""> Học &amp; thực hành theo cổ pháp Lưu Bá Ôn</span>
@@ -117,6 +178,7 @@
   </div>
 </div></section>
 </div>
+</div>
 
 <!-- ================= PAGE: TRA CUU ================= -->
 <div class="page" data-page="tra-cuu">
@@ -127,6 +189,13 @@
 </div></div>
 
 <section id="muc-cong-cu"><div class="wrap">
+  <div class="app-only luan-chao">
+    <img class="luan-thay" src="{{asset:thay-ai.jpg}}" alt="">
+    <small>Luận quẻ</small>
+    <h2>Con muốn hỏi Thầy việc gì?</h2>
+    <p>Chọn chủ đề, viết câu hỏi cụ thể: một việc, một quẻ. Thầy lập trận đúng giờ con hỏi rồi luận theo bàn.</p>
+    <div class="luan-chude" id="luanChuDe"></div>
+  </div>
   <div class="sec-head"><div class="kicker">Công cụ tra cứu</div><h2>Dự đoán · Chọn ngày · Lập bàn</h2><p>Chọn chế độ, nhập thời gian và câu hỏi cụ thể (tối đa 500 ký tự). Bản trình diễn này luận giải ngay trên trình duyệt để bạn trải nghiệm cấu trúc kết quả.</p></div>
   <div class="tabs">
     <button type="button" class="tab active" data-mode="dudoan">🔮 Dự đoán</button>
@@ -393,7 +462,56 @@
   <div class="cta-band"><div><h3>Chưa cần gói trả phí?</h3><p>Lập bàn và tra cứu định cục luôn miễn phí.</p></div><a class="btn btn-primary" href="#/tra-cuu">Mở trang Tra Cứu →</a></div>
 </div></section>
 </div>
+<!-- ================= PAGE: LICH SU (app) ================= -->
+<div class="page" data-page="lich-su">
+<div class="page-head"><div class="wrap">
+  <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Lịch Sử</b></div>
+  <h1>Lịch Sử <em>Quẻ</em></h1>
+  <p>Các quẻ đã lập trên máy này, mới nhất ở trên.</p>
+</div></div>
+<section><div class="wrap cn">
+  <div class="cn-group" id="muc-nhat-ky">
+    <h3>Nhật ký quẻ</h3>
+    <div id="cnNhatKy" class="cn-nhatky"><p class="note">Chưa có quẻ nào. Mỗi lần bấm “Lập trận &amp; xem kết quả”, quẻ được lưu ngay trên máy này.</p></div>
+  </div>
+</div></section>
+</div>
+
+<!-- ================= PAGE: CA NHAN (app) ================= -->
+<div class="page" data-page="ca-nhan">
+<div class="page-head"><div class="wrap">
+  <div class="crumb"><a href="#/home">Trang chủ</a> / <b>Cá Nhân</b></div>
+  <h1>Cá <em>Nhân</em></h1>
+  <p>Lịch sử quẻ, gói dùng, hướng dẫn và thông tin ứng dụng.</p>
+</div></div>
+<section><div class="wrap cn">
+  <div class="cn-group">
+    <h3>Quẻ đã lập</h3>
+    <a class="cn-row" href="#/lich-su"><span>🕘</span><b>Lịch sử quẻ</b><i>›</i></a>
+  </div>
+  <div class="cn-group" id="muc-goi">
+    <h3>Gói dùng</h3>
+    <a class="cn-row" href="#/bang-gia"><span>💳</span><b>Bảng giá tham khảo</b><i>›</i></a>
+    <a class="cn-row" href="#/dang-ky"><span>📝</span><b>Đăng ký gói dùng</b><i>›</i></a>
+  </div>
+  <div class="cn-group">
+    <h3>Trợ giúp</h3>
+    <a class="cn-row" href="#/huong-dan"><span>📖</span><b>Hướng dẫn sử dụng</b><i>›</i></a>
+    <a class="cn-row" href="#/faq/hoi-dap"><span>?</span><b>Câu hỏi thường gặp</b><i>›</i></a>
+    <a class="cn-row" href="#/faq/gioi-thieu"><span>ⓘ</span><b>Giới thiệu</b><i>›</i></a>
+  </div>
+  <p class="note">Kết quả mang tính tham khảo học thuật, không thay cho tư vấn y tế, pháp lý hay tài chính.</p>
+</div></section>
+</div>
 </main>
+
+<nav class="tabbar" id="tabBar" aria-label="Thanh tab ứng dụng">
+  <a href="#/home" data-tab="home"><span>⌂</span><b>Trang chủ</b></a>
+  <a href="#/tra-cuu/cong-cu?mode=lapban" data-tab="ban"><span>☯</span><b>Lập trận</b></a>
+  <a href="#/tra-cuu/cong-cu?mode=dudoan" data-tab="hoi" class="tab-luan"><span>LUẬN</span><b>Luận quẻ</b></a>
+  <a href="#/lich-su" data-tab="lich" ><span>🕘</span><b>Lịch sử</b></a>
+  <a href="#/kien-thuc" data-tab="hoc"><span>📖</span><b>Bài học</b></a>
+</nav>
 
 <footer><div class="wrap foot">
   <div style="display:flex;gap:14px;align-items:flex-start;max-width:560px"><img class="brand-logo brand-foot" src="{{asset:logo.png}}" alt="Logo Trận Pháp Kỳ Môn"><div><strong style="color:#fff;font-family:'Noto Serif',serif;font-size:17px">Trận Pháp Kỳ Môn</strong><br>Học &amp; thực hành Kỳ Môn Độn Giáp theo cổ pháp — bắt đầu từ Định cục.<br><span style="font-size:13px;opacity:.8">© 2026 Trận Pháp Kỳ Môn. Bảo lưu mọi quyền. Nội dung và mã nguồn do Trận Pháp Kỳ Môn tự biên soạn — xem <a href="#/faq/ban-quyen" style="text-decoration:underline">Bản quyền &amp; nguồn tham khảo</a>.</span></div></div>
