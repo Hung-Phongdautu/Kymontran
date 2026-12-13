@@ -86,18 +86,30 @@ jobs:
           curl -s -X POST "${auth[@]}" --data "{\"name\":\"$CF_DOMAIN\"}" \
             "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT/domains" \
             | python3 -c "import sys,json;r=json.load(sys.stdin);print('Tên miền:', 'đã gắn' if r.get('success') else r.get('errors'))"
-          # 2. Bản ghi DNS CNAME trỏ về <dự án>.pages.dev trong vùng vocai.dev.
+          # 2. Địa chỉ thật của dự án. Tên "kymon.pages.dev" có thể đã thuộc người khác,
+          #    khi đó Cloudflare cấp tên có hậu tố (ví dụ kymon-3g8.pages.dev): luôn hỏi API, không tự ghép.
+          target=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT" \
+            | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('subdomain',''))")
+          if [ -z "$target" ]; then echo "::error::Không đọc được địa chỉ pages.dev của dự án $CF_PROJECT"; exit 1; fi
+          echo "Địa chỉ Pages của dự án: $target"
+          # 3. Bản ghi DNS CNAME trong vùng vocai.dev: tạo nếu chưa có, sửa nếu đang trỏ sai.
           zone_name=$(echo "$CF_DOMAIN" | awk -F. '{print $(NF-1)"."$NF}')
           zone=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones?name=$zone_name" \
             | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[0]['id'] if r else '')")
           if [ -z "$zone" ]; then echo "::warning::Không thấy vùng $zone_name trong tài khoản (token thiếu quyền Zone DNS?)"; exit 0; fi
-          have=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$CF_DOMAIN" \
-            | python3 -c "import sys,json;print(len(json.load(sys.stdin)['result']))")
-          if [ "$have" = "0" ]; then
-            curl -sf -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" \
-              --data "{\"type\":\"CNAME\",\"name\":\"$CF_DOMAIN\",\"content\":\"$CF_PROJECT.pages.dev\",\"proxied\":true}" > /dev/null
-            echo "Đã tạo CNAME $CF_DOMAIN → $CF_PROJECT.pages.dev"
+          read -r rec_id rec_type rec_content < <(curl -s "${auth[@]}" \
+            "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$CF_DOMAIN" \
+            | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(*(r[0]['id'],r[0]['type'],r[0]['content']) if r else ('-','-','-'))")
+          body="{\"type\":\"CNAME\",\"name\":\"$CF_DOMAIN\",\"content\":\"$target\",\"proxied\":true}"
+          if [ "$rec_id" = "-" ]; then
+            curl -sf -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" --data "$body" > /dev/null
+            echo "Đã tạo CNAME $CF_DOMAIN → $target"
+          elif [ "$rec_type" = "CNAME" ] && [ "$rec_content" != "$target" ]; then
+            curl -sf -X PATCH "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records/$rec_id" --data "$body" > /dev/null
+            echo "Đã sửa CNAME $CF_DOMAIN: $rec_content → $target"
+          elif [ "$rec_type" = "CNAME" ]; then
+            echo "CNAME $CF_DOMAIN đã trỏ đúng về $target"
           else
-            echo "Bản ghi DNS $CF_DOMAIN đã có"
+            echo "::warning::$CF_DOMAIN đang là bản ghi $rec_type ($rec_content), không tự sửa. Hãy đổi tay thành CNAME → $target"
           fi
-          echo "### Đã triển khai: https://$CF_DOMAIN (và https://$CF_PROJECT.pages.dev)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Đã triển khai: https://$CF_DOMAIN (và https://$target)" >> "$GITHUB_STEP_SUMMARY"
