@@ -15,9 +15,15 @@ test("mỗi tệp trong lib/ nạp được riêng trong một tiến trình m�
   }
 });
 
-test("build.py ghép đủ mọi tệp trong lib/", () => {
+test("build.py ghép các tệp phát hành, giữ trinh-tu.js ngoài trình duyệt", () => {
   const build = readFileSync(new URL("../build.py", import.meta.url), "utf8");
-  for (const f of tep) assert.ok(build.includes(`"${f}"`), f + " chưa có trong LIB của build.py");
+  for (const f of tep) {
+    if (f === "trinh-tu.js") {
+      assert.ok(!build.includes(`"${f}",`), f + " không được nhúng vào LIB phát hành");
+    } else {
+      assert.ok(build.includes(`"${f}"`), f + " chưa có trong LIB của build.py");
+    }
+  }
 });
 
 const KM = require("../lib/kymon.js").KM;

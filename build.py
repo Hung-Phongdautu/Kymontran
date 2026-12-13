@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent
 LIB = ["km.js", "cong-cu.js", "bang-tra.js", "tiet-khi-bang.js", "lich.js",
        "b01-tu-tru.js", "b02-phu-dau.js", "b03-dia-ban.js", "b04-tuan-thu.js", "b05-truc-phu-su.js", "b06-thien-ban.js",
        "b07-nhan-ban.js", "b08-than-ban.js", "b09-ma-tinh.js", "b10-khong-vong.js", "b11-than-dia-ban.js", "b12-am-can.js",
-       "trinh-tu.js", "kymon.js"]
+       "kymon.js"]
 GIAO_DIEN = ["app.js", "mo-dun.js", "dang-ky.js", "ung-dung.js", "khoi-dong.js"]
 OUTPUT = ROOT / "index.html"
 ARTICLE_DIR = ROOT / "content" / "kien-thuc"
