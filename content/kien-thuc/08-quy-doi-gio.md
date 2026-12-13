@@ -4,7 +4,7 @@ title: Quy đổi giờ khi lập trận
 link: Mở phần Quy đổi giờ ở trang Tra Cứu → | #/tra-cuu/cong-cu
 link: Nên dùng giờ nào? → | #/faq/hoi-gio
 ---
-Bước 1 của quy trình đòi hỏi ghi nhận chính xác thời điểm lập trận. Các trang và ứng dụng lập bàn Kỳ Môn thường có ba công cụ quy đổi giờ, và trang này cũng có đủ ba công cụ đó trong mục **Quy đổi giờ** của trang Tra Cứu.
+Việc lập trận đòi hỏi ghi nhận chính xác thời điểm. Các trang và ứng dụng lập bàn Kỳ Môn thường có ba công cụ quy đổi giờ, và trang này cũng có đủ ba công cụ đó trong mục **Quy đổi giờ** của trang Tra Cứu.
 
 - **Giờ giao tiết từ bảng lịch** — tiết khí quyết định Âm hay Dương độn và Cục số, nên giờ giao tiết phải chính xác. Trang dùng bảng giờ giao tiết năm 1900 – 2100 lấy từ Thọ Tinh vạn niên lịch, bộ lịch nhiều ứng dụng Kỳ Môn, Bát tự đang dùng, chính xác tới phút. Ngoài khoảng năm đó trang tính bằng công thức thiên văn.
 - **Nơi lập trận và múi giờ** — giờ bạn nhập là giờ đồng hồ tại nơi lập trận. Chọn Bắc Kinh khi cần đối chiếu với ứng dụng Trung Quốc: 16:00 giờ Bắc Kinh và 15:00 giờ Việt Nam là cùng một thời điểm, cho cùng một bàn. Các năm Việt Nam dùng múi giờ khác (ví dụ UTC+8 từ cuối 1942 đến đầu 1945) được quy đổi theo cơ sở dữ liệu múi giờ của máy.

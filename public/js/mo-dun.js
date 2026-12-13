@@ -1,6 +1,6 @@
 // © 2026 Trận Pháp Kỳ Môn. Bảo lưu mọi quyền — xem tệp LICENSE.
 // ===== Bàn làm việc 12 mô-đun =====
-// Mỗi thẻ <article data-mo-dun="..."> ở trang Tra Cứu là một bước của quy trình. Thẻ chỉ đọc ô nhập của chính nó
+// Mỗi thẻ <article data-mo-dun="..."> ở trang Tra Cứu là một phần tính riêng. Thẻ chỉ đọc ô nhập của chính nó
 // (data-vao), gọi đúng mô-đun trong lib/ (KM.B1 … KM.B12) và tự tính lại khi ô nhập thay đổi.
 (function () {
   var C = KM.CongCu, T = KM.BangTra, CAN = C.CAN, CHI = C.CHI, cc = C.canChi;
@@ -33,7 +33,7 @@
     the.querySelectorAll('[data-vao]').forEach(function (el) { v[el.getAttribute('data-vao')] = el.type === 'datetime-local' ? el.value : parseInt(el.value, 10); });
     return v;
   }
-  // Các bước 3 – 12 cần độn, cục và Can Chi giờ; mỗi thẻ tự gọi chuỗi mô-đun nó cần từ đầu vào của chính nó.
+  // Các mô-đun độn, cục và Can Chi giờ tự gọi phần tính cần thiết từ đầu vào của chính mình.
   function tran(v) {
     var duong = v.don === 1, canG = v.gio % 10, chiG = v.gio % 12;
     var dia = KM.B3.tinh(duong, v.cuc), b4 = KM.B4.tinh(canG, chiG), b5 = KM.B5.tinh(dia, b4.co);
