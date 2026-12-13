@@ -1,10 +1,12 @@
 # Tự động đưa web app lên Cloudflare Pages mỗi khi nhánh main thay đổi,
-# và gắn tên miền con của vocai.dev (mặc định kymon.vocai.dev).
+# rồi gắn vào vocai.dev/kymon bằng Worker trong cong-vocai/.
 #
 # Cài một lần — GitHub repo → Settings → Secrets and variables → Actions:
-#   Secrets:   CLOUDFLARE_API_TOKEN  (quyền: Account · Cloudflare Pages · Edit; Zone · DNS · Edit cho vocai.dev)
+#   Secrets:   CLOUDFLARE_API_TOKEN  (quyền: Account · Cloudflare Pages · Edit; Account · Workers Scripts · Edit;
+#                                     Zone · DNS · Edit và Zone · Workers Routes · Edit cho vocai.dev)
 #              CLOUDFLARE_ACCOUNT_ID
-#   Variables (không bắt buộc): CF_PROJECT (mặc định kymon), CF_DOMAIN (mặc định kymon.vocai.dev)
+#   Variables (không bắt buộc): CF_PROJECT (mặc định kymon),
+#              CF_DOMAIN (tên miền con riêng, ví dụ kymon.vocai.dev; để trống thì không gắn)
 # Chưa có secret thì workflow bỏ qua bước triển khai, không báo lỗi.
 name: Triển khai Cloudflare Pages
 
@@ -27,7 +29,8 @@ jobs:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CF_PROJECT: ${{ vars.CF_PROJECT || 'kymon' }}
-      CF_DOMAIN: ${{ vars.CF_DOMAIN || 'kymon.vocai.dev' }}
+      CF_DOMAIN: ${{ vars.CF_DOMAIN }}
+      CF_ZONE: vocai.dev
     steps:
       - name: Kiểm tra đã cài secret chưa
         id: cfg
@@ -78,6 +81,50 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=${{ env.CF_PROJECT }} --branch=main --commit-dirty=true
 
+      - name: Đọc địa chỉ pages.dev của dự án
+        id: pages
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          # Tên "kymon.pages.dev" có thể đã thuộc người khác, khi đó Cloudflare cấp tên có hậu tố
+          # (ví dụ kymon-3g8.pages.dev): luôn hỏi API, không tự ghép.
+          target=$(curl -s -H "Authorization: Bearer $CF_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT" \
+            | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('subdomain',''))")
+          if [ -z "$target" ]; then echo "::error::Không đọc được địa chỉ pages.dev của dự án $CF_PROJECT"; exit 1; fi
+          echo "Địa chỉ Pages của dự án: $target"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Bảo đảm vocai.dev đi qua Cloudflare
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          # Worker chỉ chạy khi tên miền có bản ghi DNS bật proxy (đám mây cam).
+          # Đã có bản ghi cho vocai.dev thì giữ nguyên; chưa có thì tạo bản ghi giữ chỗ AAAA 100::.
+          auth=(-H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json")
+          zone=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones?name=$CF_ZONE" \
+            | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[0]['id'] if r else '')")
+          if [ -z "$zone" ]; then echo "::error::Không thấy vùng $CF_ZONE trong tài khoản (token thiếu quyền Zone?)"; exit 1; fi
+          info=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$CF_ZONE" \
+            | python3 -c "import sys,json;r=[x for x in json.load(sys.stdin)['result'] if x['type'] in ('A','AAAA','CNAME')];print(len(r), sum(1 for x in r if x.get('proxied')))")
+          read -r total proxied <<< "$info"
+          if [ "$total" = "0" ]; then
+            curl -sf -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" \
+              --data "{\"type\":\"AAAA\",\"name\":\"$CF_ZONE\",\"content\":\"100::\",\"proxied\":true}" > /dev/null
+            echo "Đã tạo bản ghi giữ chỗ AAAA $CF_ZONE → 100:: (proxy)"
+          elif [ "$proxied" = "0" ]; then
+            echo "::warning::$CF_ZONE có bản ghi DNS nhưng chưa bật proxy (đám mây cam), vocai.dev/kymon sẽ chưa chạy. Bật proxy cho bản ghi đó trong Cloudflare → DNS."
+          else
+            echo "$CF_ZONE đã đi qua Cloudflare"
+          fi
+
+      - name: Gắn vocai.dev/kymon (Worker)
+        if: steps.cfg.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cong-vocai
+          command: deploy --var ORIGIN:https://${{ steps.pages.outputs.target }}
+
       - name: Gắn tên miền ${{ env.CF_DOMAIN }}
         if: steps.cfg.outputs.ready == 'true' && env.CF_DOMAIN != ''
         run: |
@@ -86,12 +133,7 @@ jobs:
           curl -s -X POST "${auth[@]}" --data "{\"name\":\"$CF_DOMAIN\"}" \
             "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT/domains" \
             | python3 -c "import sys,json;r=json.load(sys.stdin);print('Tên miền:', 'đã gắn' if r.get('success') else r.get('errors'))"
-          # 2. Địa chỉ thật của dự án. Tên "kymon.pages.dev" có thể đã thuộc người khác,
-          #    khi đó Cloudflare cấp tên có hậu tố (ví dụ kymon-3g8.pages.dev): luôn hỏi API, không tự ghép.
-          target=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT" \
-            | python3 -c "import sys,json;print((json.load(sys.stdin).get('result') or {}).get('subdomain',''))")
-          if [ -z "$target" ]; then echo "::error::Không đọc được địa chỉ pages.dev của dự án $CF_PROJECT"; exit 1; fi
-          echo "Địa chỉ Pages của dự án: $target"
+          target="${{ steps.pages.outputs.target }}"
           # 3. Bản ghi DNS CNAME trong vùng vocai.dev: tạo nếu chưa có, sửa nếu đang trỏ sai.
           zone_name=$(echo "$CF_DOMAIN" | awk -F. '{print $(NF-1)"."$NF}')
           zone=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones?name=$zone_name" \
@@ -112,4 +154,9 @@ jobs:
           else
             echo "::warning::$CF_DOMAIN đang là bản ghi $rec_type ($rec_content), không tự sửa. Hãy đổi tay thành CNAME → $target"
           fi
-          echo "### Đã triển khai: https://$CF_DOMAIN (và https://$target)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Tên miền riêng: https://$CF_DOMAIN" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tóm tắt
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          echo "### Đã triển khai: https://$CF_ZONE/kymon/ (gốc: https://${{ steps.pages.outputs.target }})" >> "$GITHUB_STEP_SUMMARY"

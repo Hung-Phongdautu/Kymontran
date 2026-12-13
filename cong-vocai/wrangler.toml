@@ -1,0 +1,8 @@
+# Worker gắn web app vào vocai.dev/kymon. Triển khai tự động bằng .github/workflows/cloudflare.yml.
+name = "vocai-kymon"
+main = "index.js"
+compatibility_date = "2024-09-23"
+workers_dev = false
+routes = [
+  { pattern = "vocai.dev/kymon*", zone_name = "vocai.dev" },
+]
