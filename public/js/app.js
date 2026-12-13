@@ -4,8 +4,8 @@
 // Every CTA is a real deep link: it switches page, scrolls to the named section
 // (element id "muc-<mục>") and applies its parameters, including when the link
 // points at the page that is already open.
-var ROUTES=['home','tra-cuu','huong-dan','bang-gia','kien-thuc','faq','dang-ky'];
-var TITLES={'home':'Trận Pháp Kỳ Môn — Kỳ Môn Độn Giáp: Lập Trận & Tra Cứu Định Cục','tra-cuu':'Tra Cứu Kỳ Môn — Trận Pháp Kỳ Môn','huong-dan':'Hướng Dẫn Sử Dụng — Trận Pháp Kỳ Môn','bang-gia':'Bảng Giá — Trận Pháp Kỳ Môn','kien-thuc':'Kiến Thức Nền Kỳ Môn — Trận Pháp Kỳ Môn','faq':'Giới Thiệu & FAQ — Trận Pháp Kỳ Môn','dang-ky':'Đăng Ký Gói Dùng — Trận Pháp Kỳ Môn'};
+var ROUTES=['home','tra-cuu','huong-dan','bang-gia','kien-thuc','faq','dang-ky','ca-nhan'];
+var TITLES={'home':'Trận Pháp Kỳ Môn — Kỳ Môn Độn Giáp: Lập Trận & Tra Cứu Định Cục','tra-cuu':'Tra Cứu Kỳ Môn — Trận Pháp Kỳ Môn','huong-dan':'Hướng Dẫn Sử Dụng — Trận Pháp Kỳ Môn','bang-gia':'Bảng Giá — Trận Pháp Kỳ Môn','kien-thuc':'Kiến Thức Nền Kỳ Môn — Trận Pháp Kỳ Môn','faq':'Giới Thiệu & FAQ — Trận Pháp Kỳ Môn','dang-ky':'Đăng Ký Gói Dùng — Trận Pháp Kỳ Môn','ca-nhan':'Cá Nhân — Trận Pháp Kỳ Môn'};
 function parseHash(){
   var raw=(location.hash||'').replace(/^#\/?/,''), qi=raw.indexOf('?');
   var parts=(qi>=0?raw.slice(0,qi):raw).split('/'), params={};
@@ -29,6 +29,7 @@ function showPage(st){
     if(target.tagName==='DETAILS')target.open=true;
     target.scrollIntoView({block:'start',behavior:'instant'});
   }else{window.scrollTo({top:0,left:0,behavior:'instant'});}
+  if(typeof capNhatKhungApp==='function')capNhatKhungApp(st); // khung ứng dụng (public/js/ung-dung.js)
 }
 function applyTraCuu(params){
   if(modeName[params.mode])setMode(params.mode);
