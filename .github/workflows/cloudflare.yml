@@ -1,0 +1,103 @@
+# Tự động đưa web app lên Cloudflare Pages mỗi khi nhánh main thay đổi,
+# và gắn tên miền con của vocai.dev (mặc định kymon.vocai.dev).
+#
+# Cài một lần — GitHub repo → Settings → Secrets and variables → Actions:
+#   Secrets:   CLOUDFLARE_API_TOKEN  (quyền: Account · Cloudflare Pages · Edit; Zone · DNS · Edit cho vocai.dev)
+#              CLOUDFLARE_ACCOUNT_ID
+#   Variables (không bắt buộc): CF_PROJECT (mặc định kymon), CF_DOMAIN (mặc định kymon.vocai.dev)
+# Chưa có secret thì workflow bỏ qua bước triển khai, không báo lỗi.
+name: Triển khai Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PROJECT: ${{ vars.CF_PROJECT || 'kymon' }}
+      CF_DOMAIN: ${{ vars.CF_DOMAIN || 'kymon.vocai.dev' }}
+    steps:
+      - name: Kiểm tra đã cài secret chưa
+        id: cfg
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::notice::Chưa có CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID — bỏ qua triển khai. Xem TRIEN-KHAI-CLOUDFLARE.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ready == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          node-version: "22"
+
+      - name: Kiểm thử và dựng trang
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          node --test test/*.test.mjs
+          python3 test/check_site.py
+          python3 build.py --site dist
+
+      - name: Tạo dự án Pages nếu chưa có
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" "$api/$CF_PROJECT")
+          if [ "$code" = "404" ]; then
+            curl -sf -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              --data "{\"name\":\"$CF_PROJECT\",\"production_branch\":\"main\"}" "$api" > /dev/null
+            echo "Đã tạo dự án $CF_PROJECT"
+          else
+            echo "Dự án $CF_PROJECT đã có (HTTP $code)"
+          fi
+
+      - name: Đưa lên Cloudflare Pages
+        if: steps.cfg.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.CF_PROJECT }} --branch=main --commit-dirty=true
+
+      - name: Gắn tên miền ${{ env.CF_DOMAIN }}
+        if: steps.cfg.outputs.ready == 'true' && env.CF_DOMAIN != ''
+        run: |
+          auth=(-H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json")
+          # 1. Khai báo tên miền cho dự án Pages (bỏ qua nếu đã có).
+          curl -s -X POST "${auth[@]}" --data "{\"name\":\"$CF_DOMAIN\"}" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/pages/projects/$CF_PROJECT/domains" \
+            | python3 -c "import sys,json;r=json.load(sys.stdin);print('Tên miền:', 'đã gắn' if r.get('success') else r.get('errors'))"
+          # 2. Bản ghi DNS CNAME trỏ về <dự án>.pages.dev trong vùng vocai.dev.
+          zone_name=$(echo "$CF_DOMAIN" | awk -F. '{print $(NF-1)"."$NF}')
+          zone=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones?name=$zone_name" \
+            | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[0]['id'] if r else '')")
+          if [ -z "$zone" ]; then echo "::warning::Không thấy vùng $zone_name trong tài khoản (token thiếu quyền Zone DNS?)"; exit 0; fi
+          have=$(curl -s "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$CF_DOMAIN" \
+            | python3 -c "import sys,json;print(len(json.load(sys.stdin)['result']))")
+          if [ "$have" = "0" ]; then
+            curl -sf -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" \
+              --data "{\"type\":\"CNAME\",\"name\":\"$CF_DOMAIN\",\"content\":\"$CF_PROJECT.pages.dev\",\"proxied\":true}" > /dev/null
+            echo "Đã tạo CNAME $CF_DOMAIN → $CF_PROJECT.pages.dev"
+          else
+            echo "Bản ghi DNS $CF_DOMAIN đã có"
+          fi
+          echo "### Đã triển khai: https://$CF_DOMAIN (và https://$CF_PROJECT.pages.dev)" >> "$GITHUB_STEP_SUMMARY"
