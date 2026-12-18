@@ -1,0 +1,29 @@
+# Worker Bát Cực Linh Số: trang + API + webhook SePay tại vocai.dev/batcuc.
+# Triển khai tự động bằng .github/workflows/bat-cuc.yml (xem bat-cuc/README.md).
+name = "bat-cuc-linh-so"
+main = "worker/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+routes = [
+  { pattern = "vocai.dev/batcuc*", zone_name = "vocai.dev" },
+]
+
+[assets]
+directory = "app"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bat-cuc"
+# Workflow thay giá trị này bằng id thật của cơ sở dữ liệu D1 "bat-cuc" trước khi triển khai.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+GIA_QUE = "50000"
+GIA_VIP = "299000"
+VIP_NGAY = "30"
+VIP_GOM_P4 = "1"
+# SEPAY_BANK (mã ngân hàng SePay, ví dụ MBBank, Vietcombank), SEPAY_ACC (số tài khoản),
+# SEPAY_ACC_NAME (tên chủ tài khoản) do workflow truyền vào bằng --var từ GitHub Variables.
+# SEPAY_API_KEY là bí mật: wrangler secret put SEPAY_API_KEY (không ghi vào tệp này).

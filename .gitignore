@@ -4,3 +4,7 @@ _site/
 dist/
 .DS_Store
 demo.html
+
+# Bát Cực Linh Số: biến bí mật khi chạy wrangler dev
+.dev.vars
+.wrangler/

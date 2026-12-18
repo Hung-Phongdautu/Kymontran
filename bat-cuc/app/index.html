@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a22">
+<title>Luận số Bát Cực Linh Số</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="dau">
+  <div class="thuong-hieu">
+    <span class="logo" aria-hidden="true">☯</span>
+    <div><b>Luận số Bát Cực Linh Số</b><small>Số Tự Năng Lượng Học · KDH</small></div>
+  </div>
+  <div id="taiKhoan" class="tai-khoan"></div>
+</header>
+
+<main>
+  <section class="the">
+    <h2>Chọn chuyên đề luận giải</h2>
+    <div id="danhMuc" class="danh-muc" role="radiogroup" aria-label="Chuyên đề"></div>
+    <p id="giaiThichGoi" class="ghi-chu"></p>
+  </section>
+
+  <form id="form" class="the" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>1. Thông tin người cầu luận</legend>
+      <label>Họ và tên<input name="hoTen" maxlength="60" placeholder="Ví dụ: Nguyễn Văn A"></label>
+      <div class="hang">
+        <label>Ngày sinh (dương lịch)<input name="ngaySinh" type="date" min="1900-01-01"></label>
+        <label>Giờ sinh<input name="gioSinh" type="time"></label>
+      </div>
+      <div class="hang">
+        <label>Giới tính
+          <select name="gioiTinh"><option value="">— Chọn —</option><option value="nam">Nam</option><option value="nu">Nữ</option></select>
+        </label>
+        <label>Tình trạng hôn nhân
+          <select name="honNhan"><option value="">— Chọn —</option><option value="doc-than">Độc thân</option><option value="ket-hon">Đã kết hôn</option><option value="ly-hon">Đã ly hôn</option><option value="khac">Khác</option></select>
+        </label>
+      </div>
+      <label>Nghề nghiệp<input name="ngheNghiep" maxlength="60" placeholder="Ví dụ: Kinh doanh, Công nhân công ty"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Số điện thoại</legend>
+      <div class="hang">
+        <label>Số điện thoại<input name="sdt" inputmode="tel" maxlength="20" placeholder="0913.764.994"></label>
+        <label>Mục đích sử dụng<input name="mucDichSdt" maxlength="60" placeholder="chính / kinh doanh"></label>
+      </div>
+      <label>Cách đổi thành dãy luận
+        <select name="cachDoiSdt"><option value="bo0">Bỏ số 0 (hoặc 84) đầu — đọc số thuê bao</option><option value="du">Đọc đủ cả dãy</option></select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Căn cước công dân</legend>
+      <label>Số căn cước (12 số)<input name="cccd" inputmode="numeric" maxlength="15" placeholder="074083000185"></label>
+      <label>Cách đổi thành mã định danh luận vận
+        <select name="cachDoiCccd"><option value="bo3">Bỏ 3 số mã tỉnh, đọc từ số thứ 4 (9 số)</option><option value="du12">Đọc đủ 12 số</option></select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Biển số xe</legend>
+      <label>Biển số<input name="bienSo" maxlength="20" placeholder="51K-686.86"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Mục tiêu xem sâu</legend>
+      <div class="chon-nhieu">
+        <label><input type="checkbox" name="mucTieu" value="tai-van"> Tài vận</label>
+        <label><input type="checkbox" name="mucTieu" value="cong-viec"> Công việc, sự nghiệp</label>
+        <label><input type="checkbox" name="mucTieu" value="hon-nhan"> Hôn nhân, tình cảm</label>
+        <label><input type="checkbox" name="mucTieu" value="suc-khoe"> Sức khỏe, quan hệ</label>
+        <label><input type="checkbox" name="mucTieu" value="tong-quan"> Tổng quan</label>
+      </div>
+    </fieldset>
+
+    <fieldset id="khungDoiPhuong">
+      <legend>6. Người phối hợp (vợ/chồng, đối tác) — không bắt buộc</legend>
+      <label>Họ tên<input name="dpHoTen" maxlength="60"></label>
+      <div class="hang">
+        <label>Ngày sinh<input name="dpNgaySinh" type="date" min="1900-01-01"></label>
+        <label>Giới tính
+          <select name="dpGioiTinh"><option value="">— Chọn —</option><option value="nam">Nam</option><option value="nu">Nữ</option></select>
+        </label>
+      </div>
+    </fieldset>
+
+    <p id="loiForm" class="loi" role="alert" hidden></p>
+    <div class="nut-hang">
+      <button type="submit" class="nut chinh" id="nutLuan">Luận giải</button>
+      <button type="button" class="nut" id="nutXoa">Xóa form</button>
+    </div>
+  </form>
+
+  <section id="ketQua" class="ket-qua" hidden>
+    <div class="nut-hang in-an">
+      <button type="button" class="nut" id="nutPdf">Xuất file PDF</button>
+      <button type="button" class="nut" id="nutIn">In ngay (chọn máy in)</button>
+      <button type="button" class="nut" id="nutChep">Sao chép bài luận</button>
+    </div>
+    <article id="giay" class="giay"></article>
+  </section>
+</main>
+
+<footer class="chan">Nội dung thuộc lĩnh vực văn hóa – huyền học truyền thống, dùng để tham khảo.</footer>
+
+<!-- Đăng nhập / đăng ký -->
+<dialog id="hopDangNhap" class="hop">
+  <form method="dialog" class="dong-hop"><button aria-label="Đóng">✕</button></form>
+  <h3 id="tieuDeDn">Đăng nhập</h3>
+  <p class="ghi-chu">Mỗi tài khoản được 1 lượt luận Phần 4 miễn phí.</p>
+  <form id="formDn" novalidate>
+    <label>Số điện thoại hoặc email<input name="taiKhoan" autocomplete="username" required></label>
+    <label id="oTen" hidden>Tên hiển thị<input name="ten" maxlength="60" autocomplete="name"></label>
+    <label>Mật khẩu<input name="matKhau" type="password" autocomplete="current-password" minlength="6" required></label>
+    <p id="loiDn" class="loi" role="alert" hidden></p>
+    <button class="nut chinh rong" id="nutDn">Đăng nhập</button>
+  </form>
+  <p class="doi-che">
+    <span id="hoiChe">Chưa có tài khoản?</span>
+    <button type="button" class="lien-ket" id="nutDoiChe">Đăng ký</button>
+  </p>
+</dialog>
+
+<!-- Gói VIP -->
+<dialog id="hopVip" class="hop">
+  <form method="dialog" class="dong-hop"><button aria-label="Đóng">✕</button></form>
+  <h3>Gói VIP Bát Cực Linh Số</h3>
+  <p id="lyDoVip" class="ghi-chu"></p>
+  <ul class="quyen-loi">
+    <li>Mở khóa toàn bộ <b>Phần 5</b>: phân tích sâu từ trường, cặp số, cải vận, hôn nhân, tượng ý.</li>
+    <li id="vipP4">Luận Phần 4 không giới hạn trong thời hạn gói.</li>
+    <li>Mở quyền hỏi <b>Phần 6</b> và <b>Phụ lục</b> (thanh toán <span class="giaQue"></span> / quẻ mỗi lượt).</li>
+  </ul>
+  <p class="gia-lon"><span id="giaVip"></span><small id="hanVip"></small></p>
+  <p id="loiVip" class="loi" role="alert" hidden></p>
+  <button type="button" class="nut chinh rong" id="nutMuaVip">Mua gói VIP</button>
+</dialog>
+
+<!-- Thanh toán qua QR SePay -->
+<dialog id="hopQr" class="hop qr">
+  <form method="dialog" class="dong-hop"><button aria-label="Đóng">✕</button></form>
+  <div id="qrCho">
+    <p id="nhanVuot" class="nhan-vuot" hidden>Vượt giới hạn</p>
+    <h3 id="tieuDeQr">Thanh toán</h3>
+    <p id="lyDoQr" class="ghi-chu"></p>
+    <div class="khung-qr"><img id="anhQr" alt="Mã QR chuyển khoản SePay" width="240" height="240"></div>
+    <p class="gia-que" id="giaDuoiQr"></p>
+    <dl class="ck">
+      <dt>Ngân hàng</dt><dd id="ckNh"></dd>
+      <dt>Số tài khoản</dt><dd><span id="ckStk"></span> <button type="button" class="chep" data-chep="ckStk">Chép</button></dd>
+      <dt>Chủ tài khoản</dt><dd id="ckTen"></dd>
+      <dt>Số tiền</dt><dd id="ckTien"></dd>
+      <dt>Nội dung</dt><dd><b id="ckNd"></b> <button type="button" class="chep" data-chep="ckNd">Chép</button></dd>
+    </dl>
+    <p class="dang-cho"><span class="xoay" aria-hidden="true"></span> <span id="trangThaiQr">Đang chờ thanh toán… hệ thống tự nhận diện khi tiền về.</span></p>
+    <p class="ghi-chu nho">Quét mã bằng ứng dụng ngân hàng, giữ nguyên nội dung chuyển khoản. Mã hết hạn sau <span id="demNguoc">15:00</span>.</p>
+  </div>
+  <div id="qrXong" class="qr-xong" hidden>
+    <div class="dau-tich" aria-hidden="true">✓</div>
+    <h3>Thanh toán thành công</h3>
+    <p id="xongMoTa" class="ghi-chu"></p>
+  </div>
+</dialog>
+
+<div id="thongBao" class="thong-bao" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
