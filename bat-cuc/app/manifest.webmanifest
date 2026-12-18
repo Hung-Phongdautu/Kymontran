@@ -1,0 +1,19 @@
+{
+  "name": "Giải mã vận mệnh · Vocai",
+  "short_name": "Vận mệnh",
+  "description": "Giải mã vận mệnh qua số điện thoại, căn cước, biển số theo phương pháp Bát Cực Linh Số.",
+  "lang": "vi",
+  "id": "./",
+  "start_url": "./#trang-chu",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c2019",
+  "theme_color": "#0c2019",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
