@@ -7,6 +7,9 @@
 <meta name="description" content="Giải mã vận mệnh qua số điện thoại, căn cước, biển số theo phương pháp Bát Cực Linh Số.">
 <meta name="theme-color" content="#0c2019">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Giải mã vận mệnh">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -137,7 +140,7 @@
         <legend class="fieldset-legend">2 · Số điện thoại</legend>
         <div class="hang">
           <label class="o"><span class="label">Số điện thoại</span>
-            <input class="input" id="sdt" name="sdt" inputmode="tel" maxlength="20" placeholder="0913.764.994"></label>
+            <input class="input" id="sdt" name="sdt" inputmode="tel" autocomplete="off" maxlength="20" placeholder="0913.764.994"></label>
           <label class="o"><span class="label">Mục đích sử dụng</span>
             <input class="input" id="mucDichSdt" name="mucDichSdt" maxlength="60" placeholder="Chính, kinh doanh"></label>
         </div>
@@ -148,7 +151,7 @@
       <fieldset class="fieldset card card-border nen-the khoi-form">
         <legend class="fieldset-legend">3 · Căn cước công dân</legend>
         <label class="o"><span class="label">Số căn cước (12 số)</span>
-          <input class="input" id="cccd" name="cccd" inputmode="numeric" maxlength="15" placeholder="074083000185"></label>
+          <input class="input" id="cccd" name="cccd" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="15" placeholder="074083000185"></label>
         <label class="o"><span class="label">Cách đổi thành mã định danh luận vận</span>
           <select class="select" id="cachDoiCccd" name="cachDoiCccd"><option value="bo3">Bỏ 3 số mã tỉnh, đọc từ số thứ 4 (9 số)</option><option value="du12">Đọc đủ 12 số</option></select></label>
       </fieldset>
@@ -272,7 +275,7 @@
     <p id="loiDn" class="nhat" hidden></p>
     <form id="formDn" class="form-hop" novalidate>
       <label class="o"><span class="label">Số điện thoại hoặc email</span>
-        <input class="input" name="taiKhoan" autocomplete="username" required></label>
+        <input class="input" name="taiKhoan" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
       <label class="o" id="oTen" hidden><span class="label">Tên hiển thị</span>
         <input class="input" name="ten" maxlength="60" autocomplete="name"></label>
       <label class="o"><span class="label">Mật khẩu</span>

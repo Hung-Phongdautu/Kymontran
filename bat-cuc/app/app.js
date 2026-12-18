@@ -374,7 +374,7 @@
   async function chep(chu) {
     try { await navigator.clipboard.writeText(chu); return true; } catch {
       const t = tao("textarea"); t.value = chu; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-      document.body.append(t); t.select();
+      document.body.append(t); t.focus(); t.select(); t.setSelectionRange(0, chu.length);
       let ok = false;
       try { ok = document.execCommand("copy"); } catch { ok = false; }
       t.remove(); return ok;
