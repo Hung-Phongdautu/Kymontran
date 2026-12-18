@@ -1,4 +1,4 @@
-# Triển khai app Bát Cực Linh Số (Worker + D1 + trang) lên vocai.dev/batcuc khi main thay đổi.
+# Triển khai Giải mã vận mệnh của Vocai (Worker + D1 + trang) lên vocai.dev/giai-ma khi main thay đổi.
 #
 # Cài một lần — GitHub repo → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN (thêm quyền Account · D1 · Edit ngoài các quyền đã dùng cho Kỳ Môn)
@@ -7,7 +7,7 @@
 #   Variables: BATCUC_SEPAY_BANK (mã ngân hàng theo SePay, ví dụ MBBank), BATCUC_SEPAY_ACC (số tài khoản),
 #              BATCUC_SEPAY_TEN (tên chủ tài khoản), BATCUC_GIA_VIP (không bắt buộc, mặc định 299000)
 # Chưa có secret Cloudflare thì workflow bỏ qua bước triển khai, không báo lỗi.
-name: Triển khai Bát Cực Linh Số
+name: Triển khai Giải mã vận mệnh
 
 on:
   push:
@@ -94,6 +94,6 @@ jobs:
         working-directory: .
         run: |
           {
-            echo "### Đã triển khai: https://vocai.dev/batcuc/"
-            echo "Webhook SePay: https://vocai.dev/batcuc/api/sepay (xác thực API Key)"
+            echo "### Đã triển khai: https://vocai.dev/giai-ma/"
+            echo "Webhook SePay: https://vocai.dev/giai-ma/api/sepay (xác thực API Key)"
           } >> "$GITHUB_STEP_SUMMARY"

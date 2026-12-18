@@ -1,6 +1,6 @@
-// © 2026 Bát Cực Linh Số (KDH). Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
-// Bộ máy luận số Bát Cực Linh Số. Chạy ở máy chủ (Worker) để nội dung các phần trả phí
-// không nằm trong mã của trang. Mỗi chuyên đề nhận dữ liệu người hỏi và trả về một bài luận
+// © 2026 Vocai — Giải mã vận mệnh. Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
+// Bộ máy Giải mã vận mệnh (phương pháp Bát Cực Linh Số). Chạy ở máy chủ (Worker) để nội dung các phần trả phí
+// không nằm trong mã của trang. Mỗi chuyên đề nhận dữ liệu người hỏi và trả về một bài giải mã
 // dạng khối (tiêu đề, đoạn văn, bảng, danh sách) để trang tự trình bày.
 import KM from "../../lib/b01-tu-tru.js";
 import {
@@ -11,7 +11,7 @@ import {
 
 /** Danh mục chuyên đề. phan: 4 (1 lượt miễn phí rồi trả theo quẻ), 5 (cần VIP), 6 và 7 (cần VIP + trả theo quẻ). */
 export const CHUYEN_DE = {
-  "p4-luan-so": { phan: 4, ten: "Luận số tổng hợp (SĐT · Căn cước · Biển số)", chuong: "Ch.29–38", can: ["sdt"] },
+  "p4-luan-so": { phan: 4, ten: "Giải mã vận mệnh tổng hợp (SĐT · Căn cước · Biển số)", chuong: "Ch.29–38", can: ["sdt"] },
   "p5-tu-truong": { phan: 5, ten: "Phân tích sâu từng từ trường", chuong: "Ch.39–48", can: ["sdt"] },
   "p5-cap-so": { phan: 5, ten: "Cặp số đặc biệt và số lặp", chuong: "Ch.49, 56–64", can: ["sdt"] },
   "p5-cai-van": { phan: 5, ten: "Điều chỉnh từ trường cải vận & số may mắn", chuong: "Ch.50–53", can: ["sdt", "ngaySinh"] },
@@ -260,7 +260,7 @@ function bangChuoi(chuoi, tieuDe = "Chuỗi từ trường (đọc từ trái sa
       dc.an && dc.hien ? "0 ẩn + 5 hiện" : dc.an ? "0 — ẩn, giảm" : dc.hien ? "5 — hiện, tăng" : "—"]));
 }
 
-function khoiThongTin(d, tieuDe = "I. THÔNG TIN NGƯỜI CẦU LUẬN", homNay) {
+function khoiThongTin(d, tieuDe = "I. THÔNG TIN NGƯỜI CẦN GIẢI MÃ", homNay) {
   const dong = [];
   if (d.hoTen) dong.push(["Họ tên", d.hoTen]);
   if (d.ngaySinh) {
@@ -411,7 +411,7 @@ function luanP4(d, homNay) {
   const th = tongHop(chuoi);
   const khoi = [khoiThongTin(d, undefined, homNay), khoiTuTru(d)];
   const k3 = bangChuoi(chuoi, "III. MÃ LUẬN VẬN CỦA SỐ ĐIỆN THOẠI");
-  k3.doan.unshift(`Dãy đem luận: ${chuoi.so}${d.cachDoiSdt === "bo0" && d.sdt !== d.sdtGoc ? " (bỏ số 0 / mã quốc gia ở đầu)" : ""}. Hai chữ số liền nhau tạo một từ trường; 0 và 5 xen giữa làm ẩn hoặc làm hiện từ trường đó.`);
+  k3.doan.unshift(`Dãy đem giải mã: ${chuoi.so}${d.cachDoiSdt === "bo0" && d.sdt !== d.sdtGoc ? " (bỏ số 0 / mã quốc gia ở đầu)" : ""}. Hai chữ số liền nhau tạo một từ trường; 0 và 5 xen giữa làm ẩn hoặc làm hiện từ trường đó.`);
   khoi.push(k3);
   khoi.push(batTuyetChieu(chuoi, th));
   khoi.push(khoiToHop(chuoi));
@@ -429,7 +429,7 @@ function luanP4(d, homNay) {
     ...th.coMat.filter((m) => !SAO[m].cat && HOA_GIAI[m]).map((m) => `Hóa giải ${tenSao(m)}: ${HOA_GIAI[m].y}`),
     "Muốn đi sâu từng từ trường, cặp số đặc biệt, cải vận và hôn nhân: xem Phần 5 (gói VIP).",
   ]));
-  return { tieuDe: "BÀI LUẬN GIẢI SỐ ĐIỆN THOẠI THEO BÁT CỰC LINH SỐ", khoi: khoi.filter(Boolean), diem: th.diem };
+  return { tieuDe: "GIẢI MÃ VẬN MỆNH QUA SỐ ĐIỆN THOẠI, CĂN CƯỚC VÀ BIỂN SỐ", khoi: khoi.filter(Boolean), diem: th.diem };
 }
 
 // ---------------------------------------------------------------- PHẦN 5

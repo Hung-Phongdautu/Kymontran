@@ -1,4 +1,4 @@
-// © 2026 Bát Cực Linh Số (KDH). Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
+// © 2026 Vocai — Giải mã vận mệnh. Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
 // Dữ liệu tra cứu của Bát Cực Linh Số, rút từ giáo trình nội bộ "Bát Cực Linh Số – Số Tự Năng Lượng Học".
 // Lời diễn giải được viết gọn lại; số chương ghi trong ngoặc để đối chiếu với giáo trình.
 

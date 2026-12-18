@@ -1,5 +1,6 @@
-// © 2026 Bát Cực Linh Số (KDH). Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
-// Worker của Bát Cực Linh Số: phục vụ trang (bat-cuc/app) và API dưới tiền tố /batcuc.
+// © 2026 Vocai — Giải mã vận mệnh. Bảo lưu mọi quyền — xem tệp LICENSE ở gốc kho.
+// Worker Giải mã vận mệnh của Vocai: phục vụ trang (bat-cuc/app) và API dưới tiền tố /giai-ma
+// (tiền tố cũ /batcuc vẫn chạy).
 //
 //   POST /api/dang-ky     {taiKhoan, matKhau, ten}   → {token, toi}
 //   POST /api/dang-nhap   {taiKhoan, matKhau}        → {token, toi}
@@ -21,7 +22,8 @@
 // Bí mật (wrangler secret put): SEPAY_API_KEY — đúng khóa đã khai trong cấu hình webhook SePay.
 import { CHUYEN_DE, LoiDuLieu, luan } from "../lib/luan-so.js";
 
-export const TIEN_TO = "/batcuc";
+export const TIEN_TO = "/giai-ma";
+const TIEN_TO_CU = ["/batcuc"];
 const NGAY_MS = 86400000;
 const PHIEN_MS = 30 * NGAY_MS;
 const DON_MS = 15 * 60000;
@@ -350,8 +352,10 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     let duong = url.pathname;
-    if (duong === TIEN_TO) return Response.redirect(url.origin + TIEN_TO + "/" + url.search, 301);
-    if (duong.startsWith(TIEN_TO + "/")) duong = duong.slice(TIEN_TO.length);
+    for (const tt of [TIEN_TO, ...TIEN_TO_CU]) {
+      if (duong === tt) return Response.redirect(url.origin + TIEN_TO + "/" + url.search, 301);
+      if (duong.startsWith(tt + "/")) { duong = duong.slice(tt.length); break; }
+    }
     if (duong.startsWith("/api/")) {
       try {
         return await api(req, env, duong);

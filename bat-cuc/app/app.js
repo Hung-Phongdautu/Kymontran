@@ -1,11 +1,11 @@
-// © 2026 Bát Cực Linh Số (KDH). Giao diện điện thoại: chọn chuyên đề, nhập dữ liệu, xem bài luận,
+// © 2026 Vocai — Giải mã vận mệnh. Giao diện điện thoại: chọn chuyên đề, nhập dữ liệu, xem bài giải mã,
 // đăng nhập, mua VIP và thanh toán theo quẻ bằng mã QR SePay (tự nhận diện khi tiền về).
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const KHOA_TOKEN = "bcls.token";
   const KHOA_FORM = "bcls.form";
-  const PHAN = { 4: "Phần 4 · Luận điểm chính", 5: "Phần 5 · Gói VIP", 6: "Phần 6 · VIP, trả theo quẻ", 7: "Phụ lục · VIP, trả theo quẻ" };
+  const PHAN = { 4: "Phần 4 · Giải mã vận mệnh", 5: "Phần 5 · Giải mã chuyên sâu (VIP)", 6: "Phần 6 · Giải mã bí truyền (VIP, theo quẻ)", 7: "Phụ lục · Mệnh quái & hôn phối (VIP, theo quẻ)" };
   const st = { token: localStorage.getItem(KHOA_TOKEN) || "", toi: null, ch: null, chon: "p4-luan-so", cho: null, bai: null, hoi: null, dem: null };
   const tien = (n) => Number(n).toLocaleString("vi-VN");
 
@@ -167,11 +167,11 @@
     const thieu = (c.can || []).find((k) => !d[k]);
     if (thieu) return loiForm("Chuyên đề này cần " + ({ sdt: "số điện thoại", ngaySinh: "ngày sinh", gioiTinh: "giới tính" }[thieu] || thieu) + ".");
     st.cho = luanGiai;
-    if (!st.token) return moDangNhap(false, "Đăng nhập để nhận bài luận. Tài khoản mới có 1 lượt Phần 4 miễn phí.");
+    if (!st.token) return moDangNhap(false, "Đăng nhập để nhận bài giải mã. Tài khoản mới có 1 lượt Giải mã vận mệnh miễn phí.");
     const nut = $("nutLuan");
-    nut.disabled = true; nut.textContent = "Đang luận giải…";
+    nut.disabled = true; nut.textContent = "Đang giải mã…";
     const r = await api("luan", { method: "POST", body: { chuyenDe: c.ma, duLieu: d } });
-    nut.disabled = false; nut.textContent = "Luận giải";
+    nut.disabled = false; nut.textContent = "Giải mã vận mệnh";
     if (r.status === 200) {
       st.cho = null;
       veBai(r.data.bai);
@@ -183,22 +183,22 @@
     if (r.status === 402 && r.data.can === "que") return taoDon("que", r.data.loi, !!r.data.vuotGioiHan);
     if (r.status === 402 && r.data.can === "vip") return moVip(r.data.loi);
     st.cho = null;
-    loiForm(r.data.loi || "Không luận giải được, vui lòng thử lại.");
+    loiForm(r.data.loi || "Không giải mã được, vui lòng thử lại.");
   }
 
-  // ------------------------------------------------------------ bài luận
+  // ------------------------------------------------------------ bài giải mã
 
   function veBai(bai) {
     st.bai = bai;
     const g = $("giay");
     g.replaceChildren();
     const dau = tao("div", "dau-giay");
-    const trai = tao("div"); trai.append(tao("b", null, "KHAM DƯ KDH"));
+    const trai = tao("div"); trai.append(tao("b", null, "GIẢI MÃ VẬN MỆNH"), tao("div", "nhan-vocai", "Vocai"));
     const phai = tao("div", "phai");
-    phai.append(tao("div", null, "Bát Cực Linh Số | Tài liệu luận giải cá nhân"), tao("div", null, "Lưu hành nội bộ"));
+    phai.append(tao("div", null, "Hồ sơ giải mã cá nhân"), tao("div", null, "Phương pháp Bát Cực Linh Số · vocai.dev"));
     dau.append(trai, phai);
     g.append(dau, tao("p", "ngay", `Ngày ${bai.ngay.d} tháng ${bai.ngay.m} năm ${bai.ngay.y}`));
-    g.append(tao("h1", null, bai.tieuDe), tao("p", "phu-de", `Theo Bát Cực Linh Số (Số Tự Năng Lượng Học) · ${bai.tenChuyenDe}`));
+    g.append(tao("h1", null, bai.tieuDe), tao("p", "phu-de", `Phương pháp Bát Cực Linh Số (Số Tự Năng Lượng Học) · ${bai.tenChuyenDe}`));
     for (const k of bai.khoi) {
       if (k.tieuDe) g.append(tao("h2", null, k.tieuDe));
       if (k.bang) {
@@ -228,7 +228,7 @@
   }
 
   function vanBan(bai) {
-    const ra = ["KHAM DƯ KDH — Bát Cực Linh Số | Tài liệu luận giải cá nhân | Lưu hành nội bộ",
+    const ra = ["GIẢI MÃ VẬN MỆNH — Vocai | Hồ sơ giải mã cá nhân | Phương pháp Bát Cực Linh Số",
       `Ngày ${bai.ngay.d}/${bai.ngay.m}/${bai.ngay.y}`, "", bai.tieuDe.toUpperCase(), bai.tenChuyenDe, ""];
     for (const k of bai.khoi) {
       if (k.tieuDe) ra.push(k.tieuDe);
@@ -275,7 +275,7 @@
     datToken(r.data.token);
     f.reset();
     $("hopDangNhap").close();
-    bao(cheDangKy ? "Đăng ký thành công. Bạn có 1 lượt Phần 4 miễn phí." : "Đăng nhập thành công.");
+    bao(cheDangKy ? "Đăng ký thành công. Bạn có 1 lượt Giải mã vận mệnh miễn phí." : "Đăng nhập thành công.");
     if (st.cho) { const tiep = st.cho; tiep(); }
   }
 
@@ -346,7 +346,7 @@
     $("qrCho").hidden = true; $("qrXong").hidden = false;
     $("xongMoTa").textContent = d.loai === "vip"
       ? "Gói VIP đã được kích hoạt. Đang mở nội dung cho bạn…"
-      : "Đã nhận " + tien(d.soTien) + "đ. Đang tiếp tục luận giải…";
+      : "Đã nhận " + tien(d.soTien) + "đ. Đang tiếp tục giải mã…";
     setTimeout(() => {
       if ($("hopQr").open) $("hopQr").close();
       if (st.cho) { const tiep = st.cho; tiep(); }
@@ -364,7 +364,7 @@
     };
     $("nutPdf").onclick = () => { bao("Chọn máy in “Lưu thành PDF” (Save as PDF) để xuất file.", 3500); setTimeout(() => window.print(), 300); };
     $("nutIn").onclick = () => window.print();
-    $("nutChep").onclick = async () => { if (st.bai) bao((await chep(vanBan(st.bai))) ? "Đã sao chép bài luận." : "Không sao chép được."); };
+    $("nutChep").onclick = async () => { if (st.bai) bao((await chep(vanBan(st.bai))) ? "Đã sao chép bài giải mã." : "Không sao chép được."); };
     $("formDn").addEventListener("submit", guiDangNhap);
     $("nutDoiChe").onclick = () => moDangNhap(!cheDangKy);
     $("nutMuaVip").onclick = () => taoDon("vip", "", false);

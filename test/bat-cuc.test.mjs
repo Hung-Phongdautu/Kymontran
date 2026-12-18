@@ -59,7 +59,7 @@ test("mọi chuyên đề chạy được với dữ liệu mẫu", () => {
 
 test("Phần 4 khớp ảnh mẫu: Tứ trụ Quý Hợi, Bính Thìn, Quý Dậu", () => {
   const s = JSON.stringify(luan("p4-luan-so", MAU, HOM_NAY));
-  for (const t of ["Quý Hợi", "Bính Thìn", "Quý Dậu", "Diên Niên", "0913.764.994"]) assert.ok(s.includes(t), t);
+  for (const t of ["Quý Hợi", "Bính Thìn", "Quý Dậu", "Diên Niên", "0913.764.994", "GIẢI MÃ VẬN MỆNH"]) assert.ok(s.includes(t), t);
 });
 
 test("thiếu dữ liệu bắt buộc thì báo lỗi rõ ràng", () => {
@@ -92,7 +92,7 @@ function taoD1() {
 
 const KHOA = "khoa-thu-nghiem-123";
 function taoEnv(them = {}) {
-  return { DB: taoD1(), SEPAY_API_KEY: KHOA, SEPAY_BANK: "MBBank", SEPAY_ACC: "0123456789", SEPAY_ACC_NAME: "KDH", ...them };
+  return { DB: taoD1(), SEPAY_API_KEY: KHOA, SEPAY_BANK: "MBBank", SEPAY_ACC: "0123456789", SEPAY_ACC_NAME: "VOCAI", ...them };
 }
 
 async function goi(env, duong, { method = "GET", body, token, headers = {} } = {}) {
@@ -274,6 +274,8 @@ test("cấu hình công khai và định tuyến tiền tố /batcuc", async () 
   assert.equal(ch.data.chuyenDe.filter((c) => c.phan === 4).length, 1);
   const r = await worker.fetch(new Request("https://vocai.dev/batcuc"), env);
   assert.equal(r.status, 301);
+  assert.equal(r.headers.get("location"), "https://vocai.dev/giai-ma/");
+  assert.equal((await worker.fetch(new Request("https://vocai.dev/giai-ma/api/cau-hinh"), env)).status, 200);
   assert.equal((await goi(env, "/api/khong-co")).status, 404);
   let hoi;
   const env3 = { ...env, ASSETS: { fetch: (req) => { hoi = new URL(req.url).pathname; return new Response("ok"); } } };

@@ -1,10 +1,12 @@
-# Worker Bát Cực Linh Số: trang + API + webhook SePay tại vocai.dev/batcuc.
+# Worker Giải mã vận mệnh (Vocai): trang + API + webhook SePay tại vocai.dev/giai-ma
+# (đường cũ vocai.dev/batcuc chuyển về đây).
 # Triển khai tự động bằng .github/workflows/bat-cuc.yml (xem bat-cuc/README.md).
-name = "bat-cuc-linh-so"
+name = "vocai-giai-ma-van-menh"
 main = "worker/index.js"
 compatibility_date = "2024-11-01"
 workers_dev = true
 routes = [
+  { pattern = "vocai.dev/giai-ma*", zone_name = "vocai.dev" },
   { pattern = "vocai.dev/batcuc*", zone_name = "vocai.dev" },
 ]
 
