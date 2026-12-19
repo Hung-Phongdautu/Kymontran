@@ -8,3 +8,4 @@ demo.html
 # Bát Cực Linh Số: biến bí mật khi chạy wrangler dev
 .dev.vars
 .wrangler/
+bat-cuc/demo-dist/

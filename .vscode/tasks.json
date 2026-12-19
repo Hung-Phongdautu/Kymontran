@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Giải mã vận mệnh: chạy thử", "type": "npm", "script": "giai-ma:dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Giải mã vận mệnh: dựng demo", "type": "npm", "script": "giai-ma:demo", "problemMatcher": [] },
+    { "label": "Kiểm thử toàn kho", "type": "npm", "script": "test", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] }
+  ]
+}

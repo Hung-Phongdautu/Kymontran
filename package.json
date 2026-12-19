@@ -10,7 +10,9 @@
     "demo": "python3 build.py --demo",
     "start": "python3 server.py",
     "test": "node --test test/*.test.mjs && python3 test/check_site.py",
-    "bang-tra": "node tools/xuat_bang_tra.mjs"
+    "bang-tra": "node tools/xuat_bang_tra.mjs",
+    "giai-ma:dev": "node bat-cuc/dev/server.mjs",
+    "giai-ma:demo": "node bat-cuc/dev/build-demo.mjs"
   },
   "engines": { "node": ">=18" }
 }

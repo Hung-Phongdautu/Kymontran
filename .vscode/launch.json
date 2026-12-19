@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Giải mã vận mệnh: chạy thử (Worker + SQLite)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bat-cuc/dev/server.mjs",
+      "env": { "PORT": "8790" },
+      "serverReadyAction": { "pattern": "http://localhost:([0-9]+)/giai-ma/", "uriFormat": "http://localhost:%s/giai-ma/", "action": "openExternally" }
+    }
+  ]
+}
